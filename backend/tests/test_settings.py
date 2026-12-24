@@ -23,15 +23,20 @@ def load_prod(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
     return importlib.import_module(PROD)
 
 
-def test_prod_refuses_to_start_without_a_secret_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("DJANGO_SECRET_KEY")
-    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY"):
+@pytest.mark.parametrize("name", ["DJANGO_SECRET_KEY", "DJANGO_ALLOWED_HOSTS"])
+def test_prod_refuses_to_start_when_a_variable_is_missing(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
+    monkeypatch.delenv(name)
+    with pytest.raises(ImproperlyConfigured, match=name):
         load_prod(monkeypatch)
 
 
-def test_prod_refuses_an_empty_secret_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("DJANGO_SECRET_KEY", "")
-    with pytest.raises(ImproperlyConfigured, match="DJANGO_SECRET_KEY"):
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [("DJANGO_SECRET_KEY", ""), ("DJANGO_ALLOWED_HOSTS", ""), ("DJANGO_ALLOWED_HOSTS", " , ")],
+)
+def test_prod_refuses_to_start_when_a_variable_is_empty(monkeypatch: pytest.MonkeyPatch, name: str, value: str) -> None:
+    monkeypatch.setenv(name, value)
+    with pytest.raises(ImproperlyConfigured, match=name):
         load_prod(monkeypatch)
 
 

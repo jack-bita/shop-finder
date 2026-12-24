@@ -15,4 +15,7 @@ def required(name: str) -> str:
 
 def required_list(name: str) -> list[str]:
     """A list written with commas: `a.example.com, b.example.com`."""
-    return [part.strip() for part in required(name).split(",") if part.strip()]
+    values = [part.strip() for part in required(name).split(",") if part.strip()]
+    if not values:
+        raise ImproperlyConfigured(f"The environment variable {name} holds only commas.")
+    return values
