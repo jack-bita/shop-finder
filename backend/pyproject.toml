@@ -1,0 +1,29 @@
+# The backend's project file: which Python and packages it needs, and how its tools are set.
+# Change packages with `uv add` and `uv remove`: they also write the exact versions to uv.lock.
+
+[project]
+name = "backend"
+version = "0.0.0"
+description = "The rules, the data and the API of the site"
+requires-python = "==3.14.*"
+dependencies = [
+    "django>=6.1.4,<6.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+]
+
+[tool.uv]
+# An application, not a library: nothing here is ever published or installed as a package.
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
+# A warning is tomorrow's breakage, so it fails today.
+filterwarnings = ["error"]
