@@ -38,7 +38,7 @@
 ### FIND-4 · Home: the search box and the area
 `M` · Claude-led · after FIND-3 · branch `feat/find-4-home`
 **Learn:** an accessible suggestion list; asking for a permission at the right moment.
-**Build:** the home page of 05: search box, suggestions, area sheet with *use my location*, categories, the drawing; *Which one do you need?*; *Not found* with categories.
+**Build:** the home page of 05: search box, suggestions, area sheet with *use my location*, categories, the drawing; *Which one do you need?*; *Not found* with categories; a *page not found* screen for a wrong address, in both languages, with a way home.
 **Done when:**
 - [ ] Neema gets from an empty home page to results with one hand at 360 px.
 - [ ] Refusing the location still works, through the list.
