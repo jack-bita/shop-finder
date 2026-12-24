@@ -60,7 +60,7 @@ Only Jack can answer these. Claude fills in the answer here when Jack gives it; 
 
 ### Stage 1 · Foundation
 
-- [ ] FND-1 · Repository and GitHub setup
+- [x] FND-1 · Repository and GitHub setup — 1 h
 - [ ] FND-2 · Backend skeleton
 - [ ] FND-3 · Frontend skeleton
 - [ ] FND-4 · Local stack like production

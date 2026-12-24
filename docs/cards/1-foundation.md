@@ -9,9 +9,9 @@
 **Build:** The repo with these files on `main`. On GitHub: squash merges only, with the pull request's title and description as the commit; delete merged branches; secret scanning and push protection; the ruleset. This card's branch fills in A1 and A3 in the build plan, removes the start guide, and is the first pull request.
 **Watch out:** apply the ruleset after the first push, or that push is refused too: `gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/main.json`.
 **Done when:**
-- [ ] `make check` passes on the laptop and in the pull request.
-- [ ] A commit with no `Why:` line is refused.
-- [ ] A direct push to `main` is refused by GitHub.
+- [x] `make check` passes on the laptop and in the pull request.
+- [x] A commit with no `Why:` line is refused.
+- [x] A direct push to `main` is refused by GitHub.
 
 ### FND-2 · Backend skeleton
 `M` · Claude-led · after FND-1 · branch `chore/fnd-2-backend`
