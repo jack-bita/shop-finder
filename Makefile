@@ -2,13 +2,23 @@
 # It starts small on purpose: each card adds its own part, so a listed command always works.
 # Recipe lines start with a real tab.
 
-.PHONY: help check check-tools check-backend lint-backend types-backend layers-backend test-backend \
+.PHONY: help services down check check-tools check-backend lint-backend types-backend layers-backend test-backend \
 	check-frontend install-frontend lint-frontend format-frontend types-frontend test-frontend build-frontend \
 	test fmt hooks
 .DEFAULT_GOAL := help
 
 help: ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
+
+COMPOSE := docker compose -f compose.dev.yml
+
+# --wait: come back when they answer, not when they have only been started.
+services: ## start the database and Redis
+	$(COMPOSE) up -d --wait
+
+# Never `down -v` here: that deletes the database too.
+down: ## stop them; the data stays
+	$(COMPOSE) down
 
 # CI runs only check-tools until FND-5 adds the backend and frontend jobs.
 # The parts don't depend on each other: `make -j4 -O check` runs them side by side and keeps their output apart.
