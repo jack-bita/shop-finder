@@ -9,6 +9,9 @@ import en from "../../messages/en.json";
 import sw from "../../messages/sw.json";
 import { LanguageButton } from "./language-button";
 
+// The test browser. Vitest puts it here; this is the part we use.
+declare const jsdom: { cookieJar: { getCookiesSync(url: string): object[] } };
+
 // The address the visitor is at. The real hooks need a running Next.js.
 const address = vi.hoisted(() => ({ path: "/", query: "" }));
 vi.mock("next/navigation", async (original) => ({
@@ -43,11 +46,15 @@ test("the language button keeps the page", () => {
   expect(buttonAt("en", "/en").getAttribute("href")).toBe("/");
 });
 
-test("a tap saves the choice, and only a tap", () => {
-  const button = buttonAt("sw", "/");
+test("a tap saves the choice for the whole site, for a year, and only a tap", () => {
+  // Not at /: a cookie saved without its path would work there, and be missing on every other page.
+  history.pushState(null, "", "/product/dap");
+  const button = buttonAt("sw", "/product/dap");
   expect(document.cookie).toBe("");
   // The test browser can't open another page.
   button.addEventListener("click", (tap) => tap.preventDefault());
   fireEvent.click(button);
-  expect(document.cookie).toBe("language=en");
+  // document.cookie shows only the name and the value, so ask the test browser's own cookie store.
+  const [saved] = jsdom.cookieJar.getCookiesSync(location.origin);
+  expect(saved).toMatchObject({ key: "language", value: "en", path: "/", maxAge: 365 * 24 * 60 * 60 });
 });
