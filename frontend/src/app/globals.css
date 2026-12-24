@@ -1,0 +1,87 @@
+/* globals.css: the look, as tokens (named values) from docs/05-screens.md.
+   A component uses a token's name (bg-maize, text-soft), never a colour value. */
+
+@import "tailwindcss";
+
+:root {
+  /* The browser's own parts, such as scroll bars and inputs, follow the phone's setting too. */
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --ink: #2a170e;
+  --soft: #6b5145;
+  --line: #e6d8cc;
+  --maize: #fbbf24;
+  --on-maize: #2a170e;
+  --soil: #a8321a;
+  --tint: #fff3d1;
+  --field: #ffffff;
+  --strong: #2a170e;
+  --on-strong: #ffffff;
+  /* Only for WhatsApp buttons, with white text. The same in light and dark. */
+  --whatsapp: #0b7a3f;
+}
+
+/* Not light-dark(): a browser from before 2024 doesn't know it, and would show no colours at all. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d120c;
+    --ink: #fbeedd;
+    --soft: #cdb5a3;
+    --line: #4a3529;
+    --maize: #4a3208;
+    --on-maize: #ffe3a0;
+    --soil: #ff9b7d;
+    --tint: #33220f;
+    --field: #1d120c;
+    --strong: #fbeedd;
+    --on-strong: #2a170e;
+  }
+}
+
+@theme inline {
+  /* Tailwind's own colours are switched off, so only the tokens work: bg-green-600 does nothing. */
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-maize: var(--maize);
+  --color-on-maize: var(--on-maize);
+  --color-soil: var(--soil);
+  --color-tint: var(--tint);
+  --color-field: var(--field);
+  --color-strong: var(--strong);
+  --color-on-strong: var(--on-strong);
+  --color-whatsapp: var(--whatsapp);
+
+  /* Set by next/font in the layout. */
+  --font-sans: var(--font-lexend);
+
+  /* In rem, so text grows for a person who made their phone's text larger. 1rem is 16px. */
+  --text-xs: initial;
+  --text-small: 0.8125rem;
+  --text-price: 2.375rem;
+  --text-heading: clamp(2rem, 10vw, 2.625rem);
+
+  /* Corners: rounded-small, rounded-medium, rounded-large. The frame is for wide screens. */
+  --radius-*: initial;
+  --radius-small: 12px;
+  --radius-medium: 14px;
+  --radius-large: 18px;
+  --radius-frame: 28px;
+
+  /* The smallest size a thumb hits well, and a main button: min-h-touch, min-h-button. */
+  --spacing-touch: 44px;
+  --spacing-button: 52px;
+
+  /* The phone layout's width on a wide screen: max-w-phone. */
+  --container-phone: 430px;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--soil);
+    outline-offset: 2px;
+  }
+}
