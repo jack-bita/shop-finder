@@ -2,6 +2,7 @@
 
 from config.settings.base import *
 
-SECRET_KEY = "only-for-tests"
+# Not a secret: it signs nothing that leaves a test.
+SECRET_KEY = "only-for-tests"  # noqa: S105
 # The host name Django's test client uses.
 ALLOWED_HOSTS = ["testserver"]
