@@ -15,7 +15,7 @@
 ### FIN-2 · Words and access
 `M` · Jack-led · after SHOP-4 · needs A7 · branch `fix/fin-2-words`
 **Learn:** writing for a farmer; using a site without a mouse or without seeing it.
-**Build:** Jack reads every Swahili sentence on a phone and corrects it, with the 15 product names marked in `products.csv`; two farmers or shopkeepers try it, if possible; a pass with keyboard, screen reader and large text.
+**Build:** Jack reads every Swahili sentence on a phone and corrects it, with the 15 product names marked in `products.csv`; two farmers or shopkeepers try it, if possible; a pass with keyboard, screen reader, large text and voice control ("tap EN"); the language choice kept on iPhones, where Safari forgets a cookie set by a script after 7 days.
 **Done when:**
 - [ ] No key and no product name is left unchecked.
 - [ ] An automatic access check finds nothing serious on any public page.
