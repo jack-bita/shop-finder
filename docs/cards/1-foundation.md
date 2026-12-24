@@ -30,9 +30,9 @@
 **Build:** `frontend/` with pnpm, Next.js 16 (standalone output), React 19, TypeScript strict, Tailwind; the tokens of 05 for light and dark; Lexend served from our own address; next-intl with Swahili at `/` and English at `/en/`; a *Karibu* page with the language button and the demo strip; ESLint, Prettier, Vitest. Add `check-frontend` to the Makefile.
 **Watch out:** this card settles ADR-0003 and ADR-0015, both defaults. Talk them through with Jack before the first line of code.
 **Done when:**
-- [ ] `/` is in Swahili, `/en/` in English, and the choice is remembered.
-- [ ] A key missing from one book fails a test.
-- [ ] The page works at 360 px and in dark mode.
+- [x] `/` is in Swahili, `/en/` in English, and the choice is remembered.
+- [x] A key missing from one book fails a test.
+- [x] The page works at 360 px and in dark mode.
 **Tests:** `both word books hold the same keys` · `the language button keeps the page`
 
 ### FND-4 · Local stack like production
