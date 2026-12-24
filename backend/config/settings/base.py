@@ -5,6 +5,7 @@ quietly use another's.
 """
 
 from pathlib import Path
+from typing import Any
 
 # backend/
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -44,6 +45,10 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Times are kept in UTC. "Today" and "open now" use Tanzania's time, through the clock in core (FND-6).
 USE_TZ = True
 TIME_ZONE = "UTC"
+
+# No way to send an email unless an environment names one. Sending then fails loudly, where Django's older
+# settings would quietly try whatever mail server the machine has.
+MAILERS: dict[str, dict[str, Any]] = {}
 
 REST_FRAMEWORK = {
     # Closed by default: a route is public only when it says so, so a forgotten line hides data

@@ -75,5 +75,23 @@ services:
       retries: 30
     mem_limit: 128m
 
+  # Catches every email Django sends on a laptop and shows it in the browser. It passes nothing on.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    user: nobody
+    environment:
+      # The emails go when the container goes.
+      MP_DATABASE: /tmp/mailpit.db
+      MP_DISABLE_VERSION_CHECK: "true"
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+      - "127.0.0.1:${SMTP_PORT:-1025}:1025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    mem_limit: 128m
+
 volumes:
   pgdata:

@@ -12,3 +12,5 @@ ALLOWED_HOSTS = ["testserver"]
 DATABASES = laptop_postgres()
 # 15, the last one: a test may empty its cache, and must never empty the laptop's.
 CACHES = laptop_redis_cache(database=15)
+# Emails stay in memory, where a test reads them from django.core.mail.outbox.
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}
