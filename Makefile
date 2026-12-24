@@ -2,7 +2,8 @@
 # It starts small on purpose: each card adds its own part, so a listed command always works.
 # Recipe lines start with a real tab.
 
-.PHONY: help services down check check-tools check-backend lint-backend types-backend layers-backend test-backend \
+.PHONY: help dev dev-backend dev-frontend services down \
+	check check-tools check-backend lint-backend types-backend layers-backend test-backend \
 	check-frontend install-frontend lint-frontend format-frontend types-frontend test-frontend build-frontend \
 	test fmt hooks
 .DEFAULT_GOAL := help
@@ -12,12 +13,25 @@ help: ## list the commands
 
 COMPOSE := docker compose -f compose.dev.yml
 
-# --wait: come back when they answer, not when they have only been started.
-services: ## start the database and Redis
+# The containers first, then Django and Next.js side by side in this terminal. Ctrl+C stops those two.
+# --wait: go on when the containers answer, not when they have only been started.
+dev: ## start everything at http://localhost:8090
 	$(COMPOSE) up -d --wait
+	$(MAKE) --no-print-directory -j2 dev-backend dev-frontend
+
+# 0.0.0.0 in both: Caddy comes from its container, over Docker's network, not from this laptop's own address.
+dev-backend:
+	$(UV_RUN) python manage.py runserver 0.0.0.0:8001
+
+# On 127.0.0.1, Next.js would also send the Swahili home page to itself forever.
+dev-frontend: install-frontend
+	cd frontend && pnpm dev --hostname 0.0.0.0 --port 3001
+
+services: ## start only the database and Redis
+	$(COMPOSE) up -d --wait postgres redis
 
 # Never `down -v` here: that deletes the database too.
-down: ## stop them; the data stays
+down: ## stop the containers; the data stays
 	$(COMPOSE) down
 
 # CI runs only check-tools until FND-5 adds the backend and frontend jobs.
