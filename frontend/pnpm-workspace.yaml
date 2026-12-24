@@ -1,0 +1,11 @@
+# pnpm's settings. There is one package here, but pnpm reads its settings from a file with this name.
+
+# In minutes: 7 days. A hacked release is usually found and removed within days, so we never take
+# one that is younger. Dependabot waits just as long (FND-5).
+minimumReleaseAge: 10080
+
+# Three plugins inside eslint-config-next don't list ESLint 10 yet, but Next.js supports it.
+# Without this, every install warns about them, and a new warning would go unseen.
+peerDependencyRules:
+  allowedVersions:
+    eslint: "10"

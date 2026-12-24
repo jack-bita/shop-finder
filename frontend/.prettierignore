@@ -1,0 +1,5 @@
+# Files that tools write: nobody lays them out by hand.
+.next/
+next-env.d.ts
+pnpm-lock.yaml
+src/api/schema.d.ts

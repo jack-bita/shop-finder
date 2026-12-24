@@ -2,15 +2,16 @@
 # It starts small on purpose: each card adds its own part, so a listed command always works.
 # Recipe lines start with a real tab.
 
-.PHONY: help check check-tools check-backend lint-backend types-backend layers-backend test-backend test fmt hooks
+.PHONY: help check check-tools check-backend lint-backend types-backend layers-backend test-backend \
+	check-frontend install-frontend lint-frontend format-frontend types-frontend build-frontend test fmt hooks
 .DEFAULT_GOAL := help
 
 help: ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
 
-# CI runs only check-tools until FND-5 adds the backend and frontend jobs. FND-3 adds check-frontend here.
+# CI runs only check-tools until FND-5 adds the backend and frontend jobs.
 # The parts don't depend on each other: `make -j4 -O check` runs them side by side and keeps their output apart.
-check: check-tools check-backend ## run every check; it must pass before any PR
+check: check-tools check-backend check-frontend ## run every check; it must pass before any PR
 
 check-tools: ## only the guard, the message checks, the plan and the docs
 	python3 -m unittest discover -s .claude/hooks
@@ -36,12 +37,32 @@ layers-backend:
 test-backend:
 	$(UV_RUN) pytest
 
+check-frontend: lint-frontend format-frontend types-frontend build-frontend ## only the frontend: lint, layout, types and build
+
+# --frozen-lockfile: stop when pnpm-lock.yaml no longer matches package.json, instead of quietly changing it.
+install-frontend:
+	cd frontend && pnpm install --frozen-lockfile
+
+lint-frontend: install-frontend
+	cd frontend && pnpm lint
+
+format-frontend: install-frontend
+	cd frontend && pnpm format:check
+
+types-frontend: install-frontend
+	cd frontend && pnpm typecheck
+
+# After the types, never beside them: both write to frontend/.next.
+build-frontend: types-frontend
+	cd frontend && pnpm build
+
 test: test-backend ## run the tests
 
 # --exit-zero: a mistake that ruff can't fix is listed, but doesn't stop the layout from being fixed.
-fmt: ## fix the layout of the code, and the mistakes a tool can fix safely
+fmt: install-frontend ## fix the layout of the code, and the mistakes a tool can fix safely
 	$(UV_RUN) ruff check --fix --exit-zero .
 	$(UV_RUN) ruff format .
+	cd frontend && pnpm format
 
 # chmod: unzipping on Windows can drop the "may run" mark, and git then skips a hook with only a warning.
 # commit.cleanup=strip: git drops `#` lines from every message, so it stores what the check read.
