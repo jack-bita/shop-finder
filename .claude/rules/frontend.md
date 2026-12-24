@@ -24,6 +24,7 @@ paths:
 - The site's name comes from `shared/brand.json`.
 - The API's `errors.<code>` map to sentences in both books.
 - Swahili lives at `/`, English at `/en/` (ADR-0015). `<html lang>` follows.
+- Only the language button changes the remembered language, and only `/` uses it, on arrival (R29). Any other link keeps its own language.
 
 ## Showing numbers and times (one helper each, in `src/lib/format.ts`)
 

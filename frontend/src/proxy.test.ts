@@ -45,3 +45,29 @@ test("the addresses of Django and files are left alone", () => {
   // Only whole names: a page may start with the same letters.
   for (const url of ["/", "/en", "/product/dap", "/administration"]) expect(runs(url), url).toBe(true);
 });
+
+/** Where an address sends the visitor on to, or null when it opens itself. */
+function sentTo(path: string, headers: Record<string, string>) {
+  const place = proxy(new NextRequest(SITE + path, { headers })).headers.get("location");
+  return place && place.replace(SITE, "");
+}
+
+test("r29 a return visit opens in the language chosen last", () => {
+  expect(sentTo("/", { cookie: "language=en" })).toBe("/en");
+  expect(sentTo("/?from=poster", { cookie: "language=en" })).toBe("/en?from=poster");
+  expect(sentTo("/", { cookie: "language=sw" })).toBeNull();
+  expect(sentTo("/", { cookie: "language=xx" })).toBeNull();
+});
+
+test("a shared link keeps its language, whatever was chosen", () => {
+  expect(sentTo("/product/dap", { cookie: "language=en" })).toBeNull();
+  expect(sentTo("/en/product/dap", { cookie: "language=sw" })).toBeNull();
+});
+
+test("a tap on SW works before the scripts have loaded", () => {
+  // Without scripts the tap can't save the choice, so the cookie still says English.
+  expect(sentTo("/", { cookie: "language=en", "sec-fetch-site": "same-origin" })).toBeNull();
+  // From a link in WhatsApp, or typed into the browser.
+  expect(sentTo("/", { cookie: "language=en", "sec-fetch-site": "cross-site" })).toBe("/en");
+  expect(sentTo("/", { cookie: "language=en", "sec-fetch-site": "none" })).toBe("/en");
+});

@@ -5,5 +5,9 @@
   "home": {
     "welcome": "Karibu",
     "soon": "Tovuti hii bado inajengwa. Hivi karibuni utaweza kutafuta bidhaa za kilimo na kuona bei za maduka ya karibu."
+  },
+  "language": {
+    "switch": "Switch to English",
+    "short": "EN"
   }
 }

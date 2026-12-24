@@ -3,6 +3,7 @@
 import "../globals.css";
 
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import localFont from "next/font/local";
 import { DemoStrip } from "@/components/demo-strip";
@@ -36,7 +37,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             behind the page, or a thin light line shows in the round corners. */}
         <div className="mx-auto flex min-h-dvh max-w-phone flex-col md:min-h-[calc(100dvh-4rem)] md:overflow-hidden md:rounded-frame md:bg-strong md:ring-8 md:ring-strong">
           <DemoStrip />
-          <div className="flex flex-1 flex-col bg-bg">{children}</div>
+          <div className="flex flex-1 flex-col bg-bg">
+            {/* Tells client components the language. Not the word book: the phone would download all of it. */}
+            <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
+          </div>
         </div>
       </body>
     </html>
