@@ -8,6 +8,9 @@ from pathlib import Path
 # backend/
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
+# The site's name. It sits outside backend/ because the website reads the same file.
+BRAND_FILE = BASE_DIR.parent / "shared" / "brand.json"
+
 # Off unless an environment turns it on: a debug page shows our settings and code to a stranger.
 DEBUG = False
 
