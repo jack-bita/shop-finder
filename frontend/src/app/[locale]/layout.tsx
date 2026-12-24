@@ -34,8 +34,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     <html lang={await getLocale()} className={lexend.variable}>
       <body className="bg-bg text-ink md:bg-maize md:py-8">
         {/* On a wide screen the phone layout sits in a frame in the middle. The frame's own colour lies
-            behind the page, or a thin light line shows in the round corners. */}
-        <div className="mx-auto flex min-h-dvh max-w-phone flex-col md:min-h-[calc(100dvh-4rem)] md:overflow-hidden md:rounded-frame md:bg-strong md:ring-8 md:ring-strong">
+            behind the page, or a thin light line shows in the round corners.
+            Clip, not hidden: inside `hidden`, a bar can't stick to the bottom of the screen. */}
+        <div className="mx-auto flex min-h-dvh max-w-phone flex-col md:min-h-[calc(100dvh-4rem)] md:overflow-clip md:rounded-frame md:bg-strong md:ring-8 md:ring-strong">
           <DemoStrip />
           <div className="flex flex-1 flex-col bg-bg">
             {/* Tells client components the language. Not the word book: the phone would download all of it. */}
