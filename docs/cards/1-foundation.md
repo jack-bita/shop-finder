@@ -67,6 +67,7 @@
 `M` · Claude-led · after FND-5, FND-6 · branch `build/fnd-7-images`
 **Learn:** multi-stage images; why containers don't run as root; what a job queue does.
 **Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI.
+**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo.
 **Done when:**
 - [ ] One command starts the production setup on the laptop, and the smoke test passes.
 - [ ] No container runs as root, and only Caddy has open ports.
