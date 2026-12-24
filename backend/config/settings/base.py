@@ -15,7 +15,17 @@ DEBUG = False
 # either (FND-4 adds it), nobody can create Django's user table by accident.
 INSTALLED_APPS = [
     "rest_framework",
+    # Ours, from the lowest layer to the highest (ADR-0002).
     "apps.core",
+    "apps.accounts",
+    "apps.shops",
+    "apps.catalogue",
+    "apps.listings",
+    "apps.search",
+    "apps.stats",
+    "apps.alerts",
+    "apps.trials",
+    "apps.demo",
 ]
 
 MIDDLEWARE = [

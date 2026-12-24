@@ -2,7 +2,7 @@
 # It starts small on purpose: each card adds its own part, so a listed command always works.
 # Recipe lines start with a real tab.
 
-.PHONY: help check check-tools check-backend lint-backend types-backend test-backend test fmt hooks
+.PHONY: help check check-tools check-backend lint-backend types-backend layers-backend test-backend test fmt hooks
 .DEFAULT_GOAL := help
 
 help: ## list the commands
@@ -17,7 +17,7 @@ check-tools: ## only the guard, the message checks, the plan and the docs
 	python3 -m unittest discover -s scripts
 	python3 scripts/check_docs.py
 
-check-backend: lint-backend types-backend test-backend ## only the backend: lint, types and tests
+check-backend: lint-backend types-backend layers-backend test-backend ## only the backend: lint, types, layers and tests
 
 # --locked: stop when uv.lock no longer matches pyproject.toml, instead of quietly changing it.
 UV_RUN := cd backend && uv run --locked
@@ -28,6 +28,10 @@ lint-backend:
 
 types-backend:
 	$(UV_RUN) mypy
+
+# ADR-0002: no app imports from a layer above it. The layers are listed in backend/pyproject.toml.
+layers-backend:
+	$(UV_RUN) lint-imports
 
 test-backend:
 	$(UV_RUN) pytest
