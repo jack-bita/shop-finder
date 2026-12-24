@@ -18,3 +18,4 @@ Files changed: !`git diff --stat main...HEAD`
 6. **Draft the PR.** The title has a commit subject's shape. The body follows `.github/pull_request_template.md`.
 7. **Hand over.** Give Jack the commands to push, open the PR and merge. Don't do them unless Jack asks.
    `git push -u origin <branch>` · `gh pr create --web` · after green checks: `gh pr merge --squash --delete-branch`
+8. **After the merge.** Check that `main` on the laptop and on GitHub show the same commit. Name the next card and anything it needs from Jack. Jack then types `/clear` and `/start-task <ID>`.

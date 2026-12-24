@@ -32,12 +32,12 @@ Open these when a task needs them; don't read them all up front.
 
 ## How every task runs
 
-1. Jack picks the next card and creates its branch. Start in plan mode.
-2. `/start-task <ID>` — read the card, check it is Ready, plan small steps that each end in a commit. No code until Jack approves the plan.
-3. Build one step at a time, tests first where the card says. Run that step's tests. When they are green, explain the step and commit only after Jack's yes.
+1. Jack clears the conversation (`/clear`), stays on `main` in plan mode, and types `/start-task <ID>`.
+2. Read the card, check it is Ready, discuss it with Jack, then plan small steps that each end in a commit. No code until Jack approves the plan.
+3. After the yes, create the card's branch from the newest `main`. Build one step at a time, tests first where the card says. Run that step's tests. When they are green, explain the step and commit only after Jack's yes.
 4. Past twice the card's size? Stop. Say what blocks it and propose a split.
 5. `/finish-task` — `make check`, the Done list, a review by the `reviewer` subagent, *What I learned*, the PR draft. The card is ticked inside the same PR.
-6. After the merge: a new conversation. One task, one conversation.
+6. After the merge: `/clear`, then the next card. One task, one conversation.
 
 ## Commands
 
