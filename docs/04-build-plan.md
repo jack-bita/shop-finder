@@ -61,7 +61,7 @@ Only Jack can answer these. Claude fills in the answer here when Jack gives it; 
 ### Stage 1 · Foundation
 
 - [x] FND-1 · Repository and GitHub setup — 1 h
-- [ ] FND-2 · Backend skeleton
+- [x] FND-2 · Backend skeleton — 0.5 h
 - [ ] FND-3 · Frontend skeleton
 - [ ] FND-4 · Local stack like production
 - [ ] FND-5 · CI runs every check

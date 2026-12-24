@@ -2,19 +2,46 @@
 # It starts small on purpose: each card adds its own part, so a listed command always works.
 # Recipe lines start with a real tab.
 
-.PHONY: help check check-tools hooks
+.PHONY: help check check-tools check-backend lint-backend types-backend layers-backend test-backend test fmt hooks
 .DEFAULT_GOAL := help
 
 help: ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
 
-# Exactly what CI runs. FND-2 adds check-backend here and FND-3 adds check-frontend.
-check: check-tools ## run everything CI runs; it must pass before any PR
+# CI runs only check-tools until FND-5 adds the backend and frontend jobs. FND-3 adds check-frontend here.
+# The parts don't depend on each other: `make -j4 -O check` runs them side by side and keeps their output apart.
+check: check-tools check-backend ## run every check; it must pass before any PR
 
 check-tools: ## only the guard, the message checks, the plan and the docs
 	python3 -m unittest discover -s .claude/hooks
 	python3 -m unittest discover -s scripts
 	python3 scripts/check_docs.py
+
+check-backend: lint-backend types-backend layers-backend test-backend ## only the backend: lint, types, layers and tests
+
+# --locked: stop when uv.lock no longer matches pyproject.toml, instead of quietly changing it.
+UV_RUN := cd backend && uv run --locked
+
+lint-backend:
+	$(UV_RUN) ruff check .
+	$(UV_RUN) ruff format --check .
+
+types-backend:
+	$(UV_RUN) mypy
+
+# ADR-0002: no app imports from a layer above it. The layers are listed in backend/pyproject.toml.
+layers-backend:
+	$(UV_RUN) lint-imports
+
+test-backend:
+	$(UV_RUN) pytest
+
+test: test-backend ## run the tests
+
+# --exit-zero: a mistake that ruff can't fix is listed, but doesn't stop the layout from being fixed.
+fmt: ## fix the layout of the code, and the mistakes a tool can fix safely
+	$(UV_RUN) ruff check --fix --exit-zero .
+	$(UV_RUN) ruff format .
 
 # chmod: unzipping on Windows can drop the "may run" mark, and git then skips a hook with only a warning.
 # commit.cleanup=strip: git drops `#` lines from every message, so it stores what the check read.

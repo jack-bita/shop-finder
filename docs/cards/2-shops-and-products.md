@@ -10,6 +10,7 @@
 **Done when:**
 - [ ] The database itself refuses overlapping hours and a demo shop with a number.
 - [ ] `visible_shops()` never returns a draft, a waiting shop, or a kind its area doesn't show.
+- [ ] `make check` fails when services, selectors and calculations fall under 90% coverage (`pytest-cov`).
 **Tests:** `test_r3_periods_do_not_overlap` · `test_r5_a_shop_without_a_pin_stays_a_draft` · `test_r5_an_area_never_shows_both_kinds` · `test_r24_a_demo_shop_has_no_number`
 
 ### CAT-2 · The shared catalogue

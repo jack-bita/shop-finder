@@ -19,9 +19,9 @@
 **Build:** `backend/` with Python 3.14, Django 6.1, DRF; `config/settings/{base,dev,test,prod}.py`; the ten empty apps of 03 with a header each; import-linter contracts for the layers; `GET /api/v1/health/`; ruff, mypy, pytest; `core.brand` reading `shared/brand.json`. Add `check-backend`, `test` and `fmt` to the Makefile.
 **Watch out:** no `migrate` before FND-6; the guard refuses it.
 **Done when:**
-- [ ] `make check` runs lint, types, layers and tests.
-- [ ] An import that climbs a layer turns it red (try it, then undo it).
-- [ ] `make check` proves the name is read from `shared/brand.json`.
+- [x] `make check` runs lint, types, layers and tests.
+- [x] An import that climbs a layer turns it red (try it, then undo it).
+- [x] `make check` proves the name is read from `shared/brand.json`.
 **Tests:** `test_health_returns_ok` · `test_brand_name_comes_from_the_shared_file`
 
 ### FND-3 · Frontend skeleton
@@ -67,10 +67,12 @@
 `M` · Claude-led · after FND-5, FND-6 · branch `build/fnd-7-images`
 **Learn:** multi-stage images; why containers don't run as root; what a job queue does.
 **Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI.
+**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls.
 **Done when:**
 - [ ] One command starts the production setup on the laptop, and the smoke test passes.
 - [ ] No container runs as root, and only Caddy has open ports.
 - [ ] A queued job runs, and is logged.
+- [ ] An error in a view shows in the container's log, with no personal data in it.
 **Tests:** `test_a_job_sent_twice_works_once`
 
 ### FND-8 · The site is online

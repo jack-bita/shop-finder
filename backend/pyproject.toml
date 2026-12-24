@@ -1,0 +1,85 @@
+# The backend's project file: which Python and packages it needs, and how its tools are set.
+# Change packages with `uv add` and `uv remove`: they also write the exact versions to uv.lock.
+
+[project]
+name = "backend"
+version = "0.0.0"
+description = "The rules, the data and the API of the site"
+requires-python = "==3.14.*"
+dependencies = [
+    "django>=6.1.4,<6.2",
+    "djangorestframework>=3.18.3,<3.19",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs[compatible-mypy]>=6.1.3",
+    "djangorestframework-stubs[compatible-mypy]>=3.18.2",
+    "import-linter>=2.18",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+# An application, not a library: nothing here is ever published or installed as a package.
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "apps"]
+# --ds: the tests always use the test settings, even when the shell names others.
+addopts = ["--ds=config.settings.test", "--strict-markers", "--strict-config"]
+# A warning is tomorrow's breakage, so it fails today.
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "F",            # names that don't exist, imports nobody uses
+    "E", "W", "I",  # layout, and imports in one order
+    "UP",           # old ways of writing that Python has replaced
+    "B",            # code that runs but probably does something else than meant
+    "DJ",           # Django mistakes
+    "DTZ",          # times without a time zone: "open now" and price ages depend on them
+    "S",            # security mistakes
+    "T20",          # a forgotten print()
+    "INP",          # a folder without __init__.py: the layer check can't see inside it
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Each environment takes everything from base, and that is what `import *` does.
+"config/settings/*.py" = ["F403", "F405"]
+# pytest is built on assert, and the passwords and keys in tests are invented.
+"**/tests/*.py" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+files = ["manage.py", "config", "apps", "tests"]
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.importlinter]
+root_packages = ["apps"]
+
+# ADR-0002: an app imports only from the layers below it. The highest layer comes first here.
+# `|` keeps apps of one layer apart from each other. exhaustive: a new app without a layer fails too.
+[[tool.importlinter.contracts]]
+name = "An app imports only from lower layers"
+type = "layers"
+containers = ["apps"]
+exhaustive = true
+layers = [
+    "demo",
+    "trials",
+    "search | stats | alerts",
+    "listings",
+    "shops | catalogue",
+    "accounts",
+    "core",
+]
