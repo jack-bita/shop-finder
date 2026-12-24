@@ -30,12 +30,12 @@ Only Jack can answer these. Claude fills in the answer here when Jack gives it; 
 
 | # | Question | Needed before | Recommended | Answer |
 |---|---|---|---|---|
-| A1 | Which server, and who pays? | FND-8 | A small x86 (amd64) server with 4 GB of memory, not MPC's. Seven containers don't fit well in 2 GB | |
-| A2 | Which address? | FND-8 | A subdomain of the portfolio site, such as `shops.` | |
-| A3 | The repo's name, and public or private? | FND-1 | A neutral name such as `shop-finder`, public. GitHub redirects the old name after a rename | |
+| A1 | Which server, and who pays? | FND-8 | A small x86 (amd64) server with 4 GB of memory, not MPC's. Seven containers don't fit well in 2 GB | A low-cost one in Europe, x86 with 4 GB, such as Hetzner's CX23. Jack pays. Check the price and that it can be ordered when the card starts |
+| A2 | Which address? | FND-8 | A subdomain of the portfolio site, such as `shops.` | **Open.** Jack chooses the address before FND-8. Anything but a portfolio subdomain needs a new ADR in place of ADR-0017 |
+| A3 | The repo's name, and public or private? | FND-1 | A neutral name such as `shop-finder`, public. GitHub redirects the old name after a rename | `shop-finder`, public |
 | A4 | Who gives the street map's pictures? | FIND-8 | Compare two free plans when the card starts; their limits change | |
 | A5 | Who sends the emails? | OWN-1 online, ALRT-1 | A provider with a free plan and our own sending address. Check the price when the card starts | |
-| A6 | How long is personal data kept, and must the site register with Tanzania's data protection commission? | ALRT-1, and before real owners join | Unconfirmed alerts 2 days, ended alerts 30 days *(guess)*. Ask the commission: emails would sit on a server that may be outside Tanzania | |
+| A6 | How long is personal data kept, and must the site register with Tanzania's data protection commission? | ALRT-1, and before real owners join | Unconfirmed alerts 2 days, ended alerts 30 days *(guess)*. Ask the commission: emails would sit on a server outside Tanzania (A1) | |
 | A7 | Are the 15 marked Swahili names right? | FIN-2 | `data/demo/products.csv`, last column. They can be corrected any day | |
 | A8 | The final name | FIN-4 | Say it to a farmer by phone: can they spell it? Check that the web address is free | |
 
@@ -60,7 +60,7 @@ Only Jack can answer these. Claude fills in the answer here when Jack gives it; 
 
 ### Stage 1 · Foundation
 
-- [ ] FND-1 · Repository and GitHub setup
+- [x] FND-1 · Repository and GitHub setup — 1 h
 - [ ] FND-2 · Backend skeleton
 - [ ] FND-3 · Frontend skeleton
 - [ ] FND-4 · Local stack like production
