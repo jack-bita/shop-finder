@@ -4,6 +4,11 @@ import { getTranslations } from "next-intl/server";
 import { LanguageButton } from "@/components/language-button";
 import { brandName } from "@/lib/brand";
 
+// Only the languages of the layout exist here. Without this, an address such as /favicon.ico is taken for a
+// language, and each one is built and kept on the server's disk. Not in the layout: there it would also
+// refuse every product and shop that wasn't built ahead of time.
+export const dynamicParams = false;
+
 export default async function HomePage() {
   const t = await getTranslations("home");
   const language = await getTranslations("language");
