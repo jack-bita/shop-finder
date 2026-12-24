@@ -1,6 +1,7 @@
 """Settings that are the same everywhere. dev, test and prod start from these and change a few lines.
 
-There is no SECRET_KEY here, so an environment that forgets its own can't start.
+There is no SECRET_KEY, database or cache here: each environment names its own, so one that forgets can't
+quietly use another's.
 """
 
 from pathlib import Path
@@ -14,8 +15,8 @@ BRAND_FILE = BASE_DIR.parent / "shared" / "brand.json"
 # Off unless an environment turns it on: a debug page shows our settings and code to a stranger.
 DEBUG = False
 
-# ADR-0012: Django's own login app stays out until FND-6 brings our account model. With no DATABASES
-# either (FND-4 adds it), nobody can create Django's user table by accident.
+# ADR-0012: Django's own login app stays out until FND-6 brings our account model, so nobody can create
+# Django's user table by accident.
 INSTALLED_APPS = [
     "rest_framework",
     # Ours, from the lowest layer to the highest (ADR-0002).

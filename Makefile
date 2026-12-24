@@ -32,7 +32,8 @@ check-tools: ## only the guard, the message checks, the plan and the docs
 check-backend: lint-backend types-backend layers-backend test-backend ## only the backend: lint, types, layers and tests
 
 # --locked: stop when uv.lock no longer matches pyproject.toml, instead of quietly changing it.
-UV_RUN := cd backend && uv run --locked
+# A .env, when there is one, moves the ports for Django as it does for Compose.
+UV_RUN := cd backend && uv run --locked $(if $(wildcard .env),--env-file ../.env)
 
 lint-backend:
 	$(UV_RUN) ruff check .
@@ -45,7 +46,8 @@ types-backend:
 layers-backend:
 	$(UV_RUN) lint-imports
 
-test-backend:
+# The tests use the real database and Redis, so they start them first. Already running? That takes a second.
+test-backend: services
 	$(UV_RUN) pytest
 
 check-frontend: lint-frontend format-frontend types-frontend test-frontend build-frontend ## only the frontend: lint, layout, types, tests and build
