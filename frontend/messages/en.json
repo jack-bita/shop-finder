@@ -1,0 +1,13 @@
+{
+  "demo": {
+    "strip": "Demo only: all shops and prices are invented"
+  },
+  "home": {
+    "welcome": "Welcome",
+    "soon": "This site is still being built. Soon you can search for farm products and see prices in nearby shops."
+  },
+  "language": {
+    "switch": "Badilisha kwa Kiswahili",
+    "short": "SW"
+  }
+}

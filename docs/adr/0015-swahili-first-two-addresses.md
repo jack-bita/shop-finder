@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-24
-standing: default
+standing: confirmed
 cost-to-change: medium
 ---
 

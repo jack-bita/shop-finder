@@ -62,7 +62,7 @@ Only Jack can answer these. Claude fills in the answer here when Jack gives it; 
 
 - [x] FND-1 · Repository and GitHub setup — 1 h
 - [x] FND-2 · Backend skeleton — 0.5 h
-- [ ] FND-3 · Frontend skeleton
+- [x] FND-3 · Frontend skeleton — 1 h
 - [ ] FND-4 · Local stack like production
 - [ ] FND-5 · CI runs every check
 - [ ] FND-6 · Our own account, and the first migration

@@ -10,7 +10,7 @@ An ADR (Architecture Decision Record) is a short note about one big decision: wh
 |---|---|---|---|
 | [0001](0001-record-decisions.md) | Big decisions are recorded, one short file each | decided | low |
 | [0002](0002-modular-monolith.md) | One Django project, cut into apps with layers; logic lives in services | decided | high |
-| [0003](0003-next-js-renders-public-pages.md) | Next.js renders the public pages on the server | default | medium |
+| [0003](0003-next-js-renders-public-pages.md) | Next.js renders the public pages on the server | confirmed | medium |
 | [0004](0004-search-in-postgresql-word-by-word.md) | PostgreSQL does the search, word by word | default | low |
 | [0005](0005-distance-with-postgis.md) | Distance comes from PostGIS, in a straight line | decided | medium |
 | [0006](0006-prices-are-whole-shillings.md) | Prices are whole shillings; sizes are exact decimals | decided | high |
@@ -22,7 +22,7 @@ An ADR (Architecture Decision Record) is a short note about one big decision: wh
 | [0012](0012-own-account-model-and-session-login.md) | Our own account model from the first migration; sessions through allauth | decided | high |
 | [0013](0013-a-position-is-used-and-forgotten.md) | A visitor's position is used and forgotten | decided | low |
 | [0014](0014-rings-first-street-map-on-tap.md) | Distance rings first; a street map only on tap | confirmed | low |
-| [0015](0015-swahili-first-two-addresses.md) | Swahili at the main address, English under /en | default | medium |
+| [0015](0015-swahili-first-two-addresses.md) | Swahili at the main address, English under /en | confirmed | medium |
 | [0016](0016-offline-shows-saved-results-only.md) | Offline shows saved results; changes need internet | decided | low |
 | [0017](0017-one-server-apart-from-mpc.md) | One small server with Docker Compose, apart from MPC | decided | medium |
 | [0018](0018-the-api-description-is-generated.md) | The API's types are generated from the code | decided | low |

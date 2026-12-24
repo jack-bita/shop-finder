@@ -30,9 +30,9 @@
 **Build:** `frontend/` with pnpm, Next.js 16 (standalone output), React 19, TypeScript strict, Tailwind; the tokens of 05 for light and dark; Lexend served from our own address; next-intl with Swahili at `/` and English at `/en/`; a *Karibu* page with the language button and the demo strip; ESLint, Prettier, Vitest. Add `check-frontend` to the Makefile.
 **Watch out:** this card settles ADR-0003 and ADR-0015, both defaults. Talk them through with Jack before the first line of code.
 **Done when:**
-- [ ] `/` is in Swahili, `/en/` in English, and the choice is remembered.
-- [ ] A key missing from one book fails a test.
-- [ ] The page works at 360 px and in dark mode.
+- [x] `/` is in Swahili, `/en/` in English, and the choice is remembered.
+- [x] A key missing from one book fails a test.
+- [x] The page works at 360 px and in dark mode.
 **Tests:** `both word books hold the same keys` · `the language button keeps the page`
 
 ### FND-4 · Local stack like production
@@ -67,7 +67,7 @@
 `M` · Claude-led · after FND-5, FND-6 · branch `build/fnd-7-images`
 **Learn:** multi-stage images; why containers don't run as root; what a job queue does.
 **Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI.
-**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls.
+**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls. Start Next.js with `HOSTNAME=0.0.0.0`: with `127.0.0.1` the Swahili pages redirect to themselves forever. Copy `.next/static` into the standalone folder, or pages answer without styles and scripts; the smoke test fetches one CSS file.
 **Done when:**
 - [ ] One command starts the production setup on the laptop, and the smoke test passes.
 - [ ] No container runs as root, and only Caddy has open ports.
