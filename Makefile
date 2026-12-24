@@ -8,9 +8,9 @@
 help: ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
 
-# Exactly what CI runs. FND-3 adds check-frontend here.
+# CI runs only check-tools until FND-5 adds the backend and frontend jobs. FND-3 adds check-frontend here.
 # The parts don't depend on each other: `make -j4 -O check` runs them side by side and keeps their output apart.
-check: check-tools check-backend ## run everything CI runs; it must pass before any PR
+check: check-tools check-backend ## run every check; it must pass before any PR
 
 check-tools: ## only the guard, the message checks, the plan and the docs
 	python3 -m unittest discover -s .claude/hooks
@@ -38,8 +38,9 @@ test-backend:
 
 test: test-backend ## run the tests
 
+# --exit-zero: a mistake that ruff can't fix is listed, but doesn't stop the layout from being fixed.
 fmt: ## fix the layout of the code, and the mistakes a tool can fix safely
-	$(UV_RUN) ruff check --fix .
+	$(UV_RUN) ruff check --fix --exit-zero .
 	$(UV_RUN) ruff format .
 
 # chmod: unzipping on Windows can drop the "may run" mark, and git then skips a hook with only a warning.

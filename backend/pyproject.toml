@@ -27,10 +27,10 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings.test"
 pythonpath = ["."]
 testpaths = ["tests", "apps"]
-addopts = ["--strict-markers", "--strict-config"]
+# --ds: the tests always use the test settings, even when the shell names others.
+addopts = ["--ds=config.settings.test", "--strict-markers", "--strict-config"]
 # A warning is tomorrow's breakage, so it fails today.
 filterwarnings = ["error"]
 
@@ -47,6 +47,7 @@ select = [
     "DTZ",          # times without a time zone: "open now" and price ages depend on them
     "S",            # security mistakes
     "T20",          # a forgotten print()
+    "INP",          # a folder without __init__.py: the layer check can't see inside it
 ]
 
 [tool.ruff.lint.per-file-ignores]
