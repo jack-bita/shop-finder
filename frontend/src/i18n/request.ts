@@ -12,5 +12,11 @@ export default getRequestConfig(async (asked) => {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const book = await import(`../../messages/${locale}.json`);
-  return { locale, messages: book.default };
+  return {
+    locale,
+    messages: book.default,
+    // Said out loud, or the pages take the time zone of the machine that builds them. A server's clock
+    // is often set to UTC, three hours behind Tanzania.
+    timeZone: "Africa/Dar_es_Salaam",
+  };
 });
