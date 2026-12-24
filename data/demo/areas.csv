@@ -1,0 +1,9 @@
+code,name,district,latitude,longitude,point_is_a_guess
+AR-01,Usa River,Meru,-3.3713,36.8583,no
+AR-02,Maji ya Chai,Meru,-3.3455,36.8979,no
+AR-03,Tengeru,Meru,-3.3742,36.7853,no
+AR-04,Kikatiti,Meru,-3.385,36.95,yes
+AR-05,Arusha mjini,Arusha,-3.367,36.683,no
+AR-06,Njiro,Arusha,-3.405,36.715,yes
+AR-07,Ngaramtoni,Arusha DC,-3.328,36.61,yes
+AR-08,Longido,Longido,-2.7325,36.6983,no

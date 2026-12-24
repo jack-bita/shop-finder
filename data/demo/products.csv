@@ -1,0 +1,43 @@
+code,name_sw,name_en,category,similar_group,swahili_name_to_check
+layers-mash,Chakula cha kuku wa mayai,Layers mash,feeds,layers-mash,no
+chick-mash,Chakula cha vifaranga,Chick mash,feeds,chick-mash,no
+growers-mash,Chakula cha kuku wanaokua,Growers mash,feeds,growers-mash,yes
+broiler-starter,Chakula cha kuku wa nyama cha kuanzia,Broiler starter,feeds,broiler-feed,yes
+broiler-finisher,Chakula cha kuku wa nyama cha kumalizia,Broiler finisher,feeds,broiler-feed,yes
+dairy-meal,Chakula cha ng'ombe wa maziwa,Dairy meal,feeds,dairy-meal,no
+pig-feed,Chakula cha nguruwe,Pig feed,feeds,pig-feed,no
+maize-bran,Pumba za mahindi,Maize bran,feeds,maize-bran,no
+sunflower-seed-cake,Mashudu ya alizeti,Sunflower seed cake,feeds,oilseed-cake,no
+feed-limestone,Chokaa ya mifugo,Feed limestone,feeds,limestone,yes
+mineral-lick-block,Jiwe la madini la kulamba,Mineral lick block,feeds,mineral-lick,yes
+fish-feed,Chakula cha samaki,Fish feed,feeds,fish-feed,no
+newcastle-disease-vaccine,Chanjo ya kideri (Newcastle),Newcastle disease vaccine,veterinary,newcastle-vaccine,no
+livestock-dewormer-liquid,Dawa ya minyoo ya mifugo (ya maji),"Livestock dewormer, liquid",veterinary,dewormer,no
+livestock-dip-for-ticks,Dawa ya kuogesha mifugo (kupe),Livestock dip for ticks,veterinary,acaricide,no
+poultry-vitamins-powder,Vitamini za kuku (za unga),"Poultry vitamins, powder",veterinary,poultry-vitamins,no
+animal-house-disinfectant,Dawa ya kuua vijidudu bandani,Animal house disinfectant,veterinary,disinfectant,yes
+teat-dip,Dawa ya kuchovya chuchu,Teat dip,veterinary,teat-dip,yes
+livestock-syringe,Bomba la sindano la mifugo,Livestock syringe,veterinary,syringe,yes
+hybrid-maize-seed,Mbegu ya mahindi chotara,Hybrid maize seed,seeds,maize-seed,no
+open-pollinated-maize-seed,Mbegu ya mahindi OPV,Open-pollinated maize seed,seeds,maize-seed,yes
+bean-seed,Mbegu ya maharage,Bean seed,seeds,bean-seed,no
+sunflower-seed-for-planting,Mbegu ya alizeti,Sunflower seed for planting,seeds,sunflower-seed,no
+tomato-seed,Mbegu ya nyanya,Tomato seed,seeds,tomato-seed,no
+onion-seed,Mbegu ya kitunguu,Onion seed,seeds,onion-seed,no
+collard-greens-seed,Mbegu ya sukuma wiki,Collard greens seed,seeds,leafy-seed,no
+cabbage-seed,Mbegu ya kabichi,Cabbage seed,seeds,leafy-seed,no
+dap-planting-fertiliser,Mbolea ya DAP (ya kupandia),DAP planting fertiliser,fertilisers,planting-fertiliser,no
+urea-top-dressing-fertiliser,Mbolea ya Urea (ya kukuzia),Urea top-dressing fertiliser,fertilisers,top-dressing,no
+can-top-dressing-fertiliser,Mbolea ya CAN (ya kukuzia),CAN top-dressing fertiliser,fertilisers,top-dressing,no
+sa-ammonium-sulphate-fertiliser,Mbolea ya SA (ya kukuzia),SA (ammonium sulphate) fertiliser,fertilisers,top-dressing,no
+npk-compound-fertiliser,Mbolea ya NPK,NPK compound fertiliser,fertilisers,planting-fertiliser,no
+hand-hoe,Jembe la mkono,Hand hoe,tools,hoe,no
+machete,Panga,Machete,tools,machete,no
+garden-rake,Reki ya chuma,Garden rake,tools,rake,no
+shovel,Koleo,Shovel,tools,shovel,yes
+wheelbarrow,Toroli,Wheelbarrow,tools,wheelbarrow,no
+knapsack-sprayer,Pampu ya kupulizia dawa ya mgongoni,Knapsack sprayer,tools,sprayer,yes
+watering-can,Ndoo ya kumwagilia,Watering can,tools,watering-can,yes
+pruning-shears,Mkasi wa kupogolea,Pruning shears,tools,pruning-shears,yes
+chicken-feeder,Chombo cha kulishia kuku,Chicken feeder,tools,poultry-feeder,yes
+chicken-drinker,Chombo cha maji cha kuku,Chicken drinker,tools,poultry-drinker,yes

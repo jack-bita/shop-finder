@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>AGRIFIND phone prototype</title>
+<meta name="claude:search" content="Clickable phone-first prototype of a farm shop finder. A visitor searches for a product or shop, picks an area, sees shops as a list or distance map, compares prices, sees brands and subsidised prices kept apart, tries saved offline prices, opens a shop and prepares a WhatsApp message. Swahili and English, maize yellow and soil red, with invented demo shops and prices.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1d120c);--ink:light-dark(#2a170e,#fbeedd);--soft:light-dark(#6b5145,#cdb5a3);
+--line:light-dark(#e6d8cc,#4a3529);--maize:light-dark(#fbbf24,#4a3208);--onmaize:light-dark(#2a170e,#ffe3a0);
+--soil:light-dark(#a8321a,#ff9b7d);--tint:light-dark(#fff3d1,#33220f);--field:light-dark(#fff,#1d120c);
+--wa:#0b7a3f;--strong:light-dark(#2a170e,#fbeedd);--onstrong:light-dark(#fff,#2a170e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--soil);outline-offset:2px}
+h1,h2,p{margin:0}h1:focus-visible{outline:0}h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;outline:0}h2{font-size:18px;font-weight:700;line-height:1.3}
+svg{display:block}
+#stage{display:grid;grid-template-columns:minmax(0,1fr)}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative}
+#aside{display:none}
+.demo{background:var(--strong);color:var(--onstrong);font-size:13px;padding:6px 16px;text-align:center}
+main{flex:1;display:flex;flex-direction:column}
+.pad{padding:16px}.stackv{display:grid;gap:14px}.soft{color:var(--soft)}.sm{font-size:14px}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.strip{background:var(--tint);padding:10px 16px;font-size:14px;line-height:1.4;border-bottom:2px dashed var(--soil)}
+.net{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:52px;border:2px solid currentColor;border-radius:14px;padding:0 14px;font-weight:600}
+/* top bars */
+.top{display:flex;align-items:center;gap:6px;padding:8px 10px;min-height:60px}
+.top .grow{flex:1}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+.lang{height:44px;padding:0 12px;border-radius:12px;font-weight:700;font-size:14px;border:2px solid currentColor;flex:none}
+.brand{font-weight:800;font-size:19px;letter-spacing:.01em;padding-left:6px;flex:1}
+.mini{flex:1;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}
+.mini span{overflow:hidden;text-overflow:ellipsis}
+/* home */
+.home{background:var(--maize);color:var(--onmaize);flex:1;display:flex;flex-direction:column;overflow:hidden}
+.home .mid{padding:clamp(20px,6vh,56px) 16px 22px;display:grid;gap:16px}
+.home h1{font-size:clamp(32px,10vw,42px);line-height:1.05;text-align:center;text-wrap:balance}
+.sbox{position:relative;z-index:3}
+.sbar{display:flex;background:var(--field);color:var(--ink);border-radius:18px;height:66px;align-items:center;padding:0 8px 0 18px;box-shadow:0 5px 0 rgb(80 40 0/.28)}
+.sbar input{flex:1;border:0;background:none;font-size:19px;height:60px;outline:0;padding:0}
+.sbar input::placeholder{color:var(--soft);opacity:1}
+.sbar:focus-within{outline:3px solid var(--soil);outline-offset:2px}
+.sbar button{width:50px;height:50px;border-radius:13px;background:var(--strong);color:var(--onstrong);display:grid;place-items:center;flex:none}
+.sug{background:var(--field);color:var(--ink);border-radius:18px;margin-top:10px;overflow:hidden;box-shadow:0 5px 0 rgb(80 40 0/.28)}
+.sug button{display:flex;width:100%;gap:12px;align-items:center;padding:12px 16px;min-height:60px;border-bottom:1px solid var(--line);line-height:1.3}
+.sug button:last-child{border:0}
+.where{justify-self:center;display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;padding:0 10px;text-decoration:underline;text-underline-offset:4px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cats button{min-height:46px;padding:0 16px;border-radius:14px;font-weight:600;border:2px solid currentColor}
+.scene{margin-top:auto;width:100%}
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--strong);color:var(--onstrong);border-color:var(--strong)}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:2px solid var(--line)}
+.seg a{min-height:48px;display:grid;place-items:center;font-weight:600;color:var(--soft);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-2px}
+.seg a[aria-current]{color:var(--ink);border-color:var(--soil)}
+/* offer */
+.offer{border-bottom:1px solid var(--line);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;align-items:center}
+.offer>button.main{display:grid;gap:3px}
+.price{font-size:38px;font-weight:800;line-height:1.05;letter-spacing:-.025em;white-space:nowrap}
+.price small{font-size:14px;font-weight:600;letter-spacing:0;margin-right:5px}
+.dist{font-size:18px;font-weight:700;white-space:nowrap}
+.pl{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--soil);color:var(--bg);font-size:13px;font-weight:700;border-radius:7px;padding:2px 9px;margin-right:6px}
+.tag.b{background:var(--maize);color:var(--onmaize)}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.st i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid currentColor}.st.on i{background:currentColor}.st.off{color:var(--soft)}
+.wa{background:var(--wa);color:#fff!important;border-radius:14px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;padding:0 14px;text-align:center;line-height:1.2}
+.wa svg{flex:none}
+.wa.sq{width:56px;padding:0}
+.btn{min-height:52px;border-radius:14px;border:2px solid var(--strong);font-weight:700;padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;color:inherit;text-decoration:none;line-height:1.25}
+.btn.fill{background:var(--strong);color:var(--onstrong)}
+.gone{opacity:.85}.gone .price{font-size:22px;color:var(--soft)}
+.group{background:var(--tint);border-bottom:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 16px 4px;border:2px solid var(--strong);border-radius:14px;padding:3px}.two button{min-height:44px;border-radius:10px;text-align:center;font-weight:600;font-size:15px}.two [aria-pressed=true]{background:var(--strong);color:var(--onstrong)}
+/* map */
+.map{position:relative;aspect-ratio:1/1.02;background:var(--tint);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);min-height:44px;display:grid;place-items:center;z-index:1}
+.pin span{background:var(--bg);border:2px solid var(--strong);border-radius:10px;padding:3px 8px;font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap}
+.pin[aria-pressed=true]{z-index:2}.pin[aria-pressed=true] span{background:var(--strong);color:var(--onstrong)}
+.pin.no span{border-style:dashed;color:var(--soft);font-weight:600;font-size:13px}
+/* compare */
+.verdict{background:var(--maize);color:var(--onmaize);padding:18px 16px;font-size:19px;font-weight:600;line-height:1.35}
+.cmp{display:grid;border-bottom:1px solid var(--line)}
+.cmp>div{padding:12px 6px;text-align:center;border-left:1px solid var(--line);font-size:14px;line-height:1.3;display:grid;align-content:center;justify-items:center;gap:4px}
+.cmp>div:first-child{border-left:0}
+.cmp .big{font-size:clamp(20px,6.4vw,27px);font-weight:800;letter-spacing:-.02em}
+.cmp .lab{grid-column:1/-1;border:0;padding:10px 0 0;color:var(--soft);font-size:13px}
+/* shop */
+.shophead{background:var(--maize);color:var(--onmaize)}
+.item{display:flex;width:100%;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);min-height:68px}
+.item[aria-pressed=true]{background:var(--tint)}
+.radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--soft);flex:none;display:grid;place-items:center}
+[aria-pressed=true] .radio{border-color:var(--strong)}[aria-pressed=true] .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--strong)}
+.item b.p{font-size:21px;font-weight:800;white-space:nowrap}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px max(12px,env(safe-area-inset-bottom));display:grid;gap:8px;z-index:4}
+.hours{display:grid;gap:2px;font-size:15px}.hours b{margin-bottom:8px}
+.find{height:50px;border:2px solid var(--line);border-radius:14px;padding:0 14px;width:100%;background:var(--bg);font-size:16px}
+/* message */
+textarea{width:100%;border:2px solid var(--line);border-radius:18px 18px 18px 4px;background:var(--tint);padding:16px;font-size:17px;line-height:1.5;min-height:300px;resize:vertical}
+.step{display:flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:14px}
+.step button{width:48px;height:48px;display:grid;place-items:center;font-size:24px;font-weight:700}.step button:disabled{opacity:.35}
+.step output{min-width:34px;text-align:center;font-weight:800;font-size:20px}
+/* sheet */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:460px;margin:auto auto 0;border-radius:22px 22px 0 0;max-height:88vh}
+dialog::backdrop{background:rgb(30 14 4/.6)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.notes{padding:20px 16px;display:grid;gap:12px;font-size:15px}
+.notes button.go{display:block;width:100%;padding:12px 0;min-height:44px;border-bottom:1px solid var(--line);font-weight:600}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:6px}
+@media(min-width:760px){
+body{background:var(--maize)}
+#stage{grid-template-columns:minmax(0,430px) minmax(0,340px);justify-content:center;gap:clamp(24px,5vw,72px);padding:24px;align-items:start}
+#app{border-radius:28px;min-height:calc(100vh - 48px);box-shadow:0 0 0 8px var(--strong)}
+.demo{border-radius:27px 27px 0 0}.bar{border-radius:0 0 27px 27px}.home{border-radius:0 0 27px 27px}
+#aside{display:block;position:sticky;top:24px;color:var(--onmaize)}
+#aside .notes{padding:0}#aside .notes button.go{border-color:currentColor}
+.onlyphone{display:none!important}
+dialog{margin:auto;border-radius:22px}}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="app"><div class="demo" id="demo"></div><main id="main"></main></div>
+<aside id="aside"></aside>
+</div>
+<dialog id="sheet" aria-labelledby="sheett"></dialog>
+<script>
+{
+const NAME='AGRIFIND'; // working name: change it here (and in <title>) and every screen follows
+/* ---------- words ---------- */
+const T={sw:{
+demo:'Mfano tu: maduka na bei zote ni za kubuni',ask:'Unatafuta nini leo?',ph:'Mfano: layers mash',search:'Tafuta',near:'Karibu na',pick:'Chagua eneo lako',
+change:'Badilisha eneo',wh:'Uko wapi?',whp:'Tutakuonyesha maduka ya karibu kwanza. Huhitaji akaunti.',gps:'Tumia mahali nilipo',gpsn:'Katika mfano huu, kitufe hiki kinakuweka Usa River.',or:'Au chagua eneo',
+list:'Orodha',map:'Ramani',cmp:'Linganisha',nearest:'Karibu zaidi',cheap:'Bei ndogo',opennow:'Wazi sasa',within:'Ndani ya km',
+open:'Wazi',closed:'Imefungwa',till:'hadi',opens:'Inafungua',out:'Imeisha',cheapest:'Bei ndogo zaidi',closest:'Karibu zaidi',
+today:'Bei ya leo',yday:'Bei ya jana',days:n=>`Bei ya siku ${n} zilizopita`,
+found:(n,k)=>`Maduka ${n} yana bidhaa hii ndani ya km ${k}`,found1:k=>`Duka 1 lina bidhaa hii ndani ya km ${k}`,shopsn:n=>n===1?'Duka 1':`Maduka ${n}`,from:'kuanzia',none:'Hakuna karibu',
+fix:(a,b)=>`Tumekuonyesha “${b}” badala ya “${a}”`,which:'Unahitaji ipi?',per:'kwa kilo',
+you:'Wewe',maphelp:'Gusa bei kuona duka. Duara zinaonyesha umbali kutoka ulipo.',see:'Fungua duka',
+v1:s=>`${s} lina bei ndogo zaidi na pia ndilo la karibu zaidi.`,v2:(a,d,k,b)=>`${a} ni nafuu kwa TZS ${d}, lakini liko km ${k} mbali zaidi kuliko ${b}.`,
+vone:'Duka moja tu lina bidhaa hii karibu, kwa hiyo hakuna la kulinganisha.',vsame:s=>`Bei ni sawa. ${s} ndilo la karibu zaidi.`,price:'Bei',diff:'Zaidi ya bei ndogo',dist:'Umbali',status:'Sasa hivi',age:'Bei iliwekwa',choose:'Chagua maduka, hadi 3',
+least:'Ndogo zaidi',hours:'Saa za kazi',dirs:'Maelekezo',prods:'Bidhaa na bei',findin:'Tafuta ndani ya duka hili',wk:'Jumatatu hadi Ijumaa',sat:'Jumamosi',sun:'Jumapili',mon:'Jumatatu',tom:'kesho',
+askwa:'Uliza kwa WhatsApp',vet:'Bidhaa za mifugo: tovuti hii inakusaidia kupata duka tu. Kwa matumizi, muulize daktari wa mifugo.',
+msg:'Ujumbe wako uko tayari',msgp:'Unaweza kuubadilisha kabla ya kutuma.',qty:'Idadi',openwa:'Fungua WhatsApp',wanote:'Mfano huu hauna namba ya duka. WhatsApp itakuuliza umtumie nani, kwa hiyo jitumie mwenyewe.',copy:'Nakili ujumbe',copied:'Umenakiliwa',copyfail:'Bonyeza ujumbe kwa muda ili kuunakili',reset:'Rudisha ujumbe wa mwanzo',
+nh:(p,k)=>`Hakuna duka lenye ${p} ndani ya km ${k}`,nnear:(a,k)=>`Duka la karibu zaidi lenye bidhaa hii liko ${a}, km ${k} kutoka ulipo.`,wide:k=>`Tafuta hadi km ${k}`,othersize:s=>`Ona ya ${s}, ipo karibu`,simt:'Bidhaa zinazofanana zilizo karibu',
+nof:q=>`Hatujapata “${q}”`,nofp:'Jaribu neno lingine, au chagua aina ya bidhaa.',again:'Tafuta tena',back:'Rudi',shop:'Duka',noopen:'Hakuna duka lililo wazi sasa hivi. Ondoa kichujio kuona yaliyofungwa.',showall:'Onyesha yote',nomatch:'Duka hili halina bidhaa hiyo.',clear:'Funga',about:'Kuhusu mfano huu',
+askp:'Uliza bei',brand:b=>`Chapa ${b}`,obr:'Chapa nyingine',obrp:'Ubora unaweza kutofautiana, kwa hiyo hatuzichanganyi.',swb:'Chagua chapa ya kulinganisha',norm:'Bei ya kawaida',sub:'Bei ya ruzuku',subp:'Bei za ruzuku zinalinganishwa zenyewe kwa zenyewe. Uliza duka kama unastahili.',tonorm:'Ona bei ya kawaida',street:'Fungua ramani ya barabara',streetp:'Katika mfano huu inafungua eneo tu, kwa sababu duka ni la kubuni.',oldh:'Bei za zamani, hazijalinganishwa',vnone:'Hakuna bei mpya ya kulinganisha. Uliza duka.',askd:n=>`Bei ina siku ${n}, haiwezi kuaminika`,old:n=>`Bei ya zamani, siku ${n} zilizopita`,
+offl:'Hauna mtandao. Unaona bei zilizohifadhiwa.',offs:'Zilihifadhiwa leo, saa 8:30 mchana (14:30)',hrs:'Saa za leo',offc:'Bei hizi zimehifadhiwa na zinaweza kuwa zimebadilika. Uliza duka kwanza.',uns:p=>`${p} haijahifadhiwa kwenye simu hii`,unsp:'Unahitaji mtandao kutafuta bidhaa mpya. Utafutaji uliowahi kufanya bado unafunguka.',saved:'Zilizohifadhiwa',nosaved:'Bado hakuna utafutaji uliohifadhiwa.',retry:'Jaribu tena',
+wanoteoff:'Andika sasa. Ukikosa mtandao, WhatsApp itatuma ujumbe mtandao ukirudi.',
+inst:`Weka ${NAME} kwenye simu`,instp:'Ifungue kama programu, na uone bei ulizotafuta hata bila mtandao.',insta:'Weka kwenye simu',insti:'Kwenye iPhone: gusa Share, kisha Add to Home Screen.',instd:'Kwenye tovuti halisi, simu yako itauliza uthibitishe hapa. Mfano huu hauwezi kuwekwa.',
+msgt:(s,p,z,pr,q,d)=>`Habari ${s},\n\nNimeona bidhaa hii kwenye ${NAME}:\n${p}, ${z}\n${pr?`Bei: TZS ${pr} (iliwekwa ${d})`:'Bei: naomba kujua bei ya sasa'}\n\nNahitaji: ${q}\nJe, ipo dukani leo${pr?' kwa bei hiyo':''}?`},
+en:{
+demo:'Demo only: all shops and prices are invented',ask:'What do you need today?',ph:'Example: layers mash',search:'Search',near:'Near',pick:'Choose your area',
+change:'Change area',wh:'Where are you?',whp:'We show the closest shops first. You need no account.',gps:'Use my location',gpsn:'In this prototype, this button places you in Usa River.',or:'Or pick your area',
+list:'List',map:'Map',cmp:'Compare',nearest:'Nearest',cheap:'Lowest price',opennow:'Open now',within:'Within km',
+open:'Open',closed:'Closed',till:'until',opens:'Opens',out:'Out of stock',cheapest:'Lowest price',closest:'Nearest',
+today:'Price from today',yday:'Price from yesterday',days:n=>`Price from ${n} days ago`,
+found:(n,k)=>`${n} shops have this within ${k} km`,found1:k=>`1 shop has this within ${k} km`,shopsn:n=>n===1?'1 shop':`${n} shops`,from:'from',none:'None nearby',
+fix:(a,b)=>`Showing “${b}” for “${a}”`,which:'Which one do you need?',per:'per kilo',
+you:'You',maphelp:'Tap a price to see the shop. Rings show the distance from you.',see:'Open shop',
+v1:s=>`${s} has the lowest price and is also the nearest.`,v2:(a,d,k,b)=>`${a} is TZS ${d} cheaper, but ${k} km farther than ${b}.`,
+vone:'Only one nearby shop has this, so there is nothing to compare.',vsame:s=>`The price is the same. ${s} is the nearest.`,price:'Price',diff:'Above the lowest price',dist:'Distance',status:'Right now',age:'Price set',choose:'Choose up to 3 shops',
+least:'Lowest',hours:'Opening hours',dirs:'Directions',prods:'Products and prices',findin:'Search inside this shop',wk:'Monday to Friday',sat:'Saturday',sun:'Sunday',mon:'Monday',tom:'tomorrow',
+askwa:'Ask on WhatsApp',vet:'Veterinary products: this site only helps you find a shop. Ask a vet how to use them.',
+msg:'Your message is ready',msgp:'You can change it before you send it.',qty:'Quantity',openwa:'Open WhatsApp',wanote:'This demo has no shop number. WhatsApp will ask who to send it to, so send it to yourself.',copy:'Copy message',copied:'Copied',copyfail:'Press and hold the message to copy it',reset:'Restore the first message',
+nh:(p,k)=>`No shop has ${p} within ${k} km`,nnear:(a,k)=>`The nearest shop with it is in ${a}, ${k} km from you.`,wide:k=>`Search up to ${k} km`,othersize:s=>`See ${s}, available nearby`,simt:'Similar products nearby',
+nof:q=>`We could not find “${q}”`,nofp:'Try another word, or choose a type of product.',again:'Search again',back:'Back',shop:'Shop',noopen:'No shop is open right now. Remove the filter to see closed shops.',showall:'Show all',nomatch:'This shop does not have that product.',clear:'Close',about:'About this prototype',
+askp:'Ask price',brand:b=>`Brand ${b}`,obr:'Other brands',obrp:'Quality can differ, so we do not mix them.',swb:'Choose the brand to compare',norm:'Normal price',sub:'Subsidised price',subp:'Subsidised prices are compared only with each other. Ask the shop if you qualify.',tonorm:'See normal prices',street:'Open the street map',streetp:'In this prototype it opens the area only, because the shop is invented.',oldh:'Old prices, not compared',vnone:'There is no recent price to compare. Ask the shop.',askd:n=>`Price is ${n} days old, too old to trust`,old:n=>`Old price, from ${n} days ago`,
+offl:'You are offline. These are saved prices.',offs:'Saved today, 14:30',hrs:'Hours today',offc:'These are saved prices and may have changed. Ask the shop first.',uns:p=>`${p} is not saved on this phone`,unsp:'You need internet to search for something new. Searches you made before still open.',saved:'Saved searches',nosaved:'No saved searches yet.',retry:'Try again',
+wanoteoff:'Write it now. If you have no internet, WhatsApp sends the message when you are back online.',
+inst:`Put ${NAME} on your phone`,instp:'Open it like an app, and see prices you searched before even without internet.',insta:'Install',insti:'On iPhone: tap Share, then Add to Home Screen.',instd:'On the real site your phone asks you to confirm here. This prototype cannot be installed.',
+msgt:(s,p,z,pr,q,d)=>`Hello ${s},\n\nI saw this product on ${NAME}:\n${p}, ${z}\n${pr?`Price: TZS ${pr} (set ${d})`:'Price: please tell me the current price'}\n\nI need: ${q}\nDo you have it in the shop today${pr?' at that price':''}?`}};
+/* ---------- invented demo data ---------- */
+const CATS={feed:['Chakula cha mifugo','Animal feeds'],vet:['Dawa za mifugo','Veterinary'],seed:['Mbegu','Seeds'],fert:['Mbolea','Fertilisers'],tool:['Zana za shamba','Farm tools']};
+const P={ // cat, Swahili, English, sizes, other spellings, similar
+layers:['feed','Layers Mash','Layers Mash',['50 kg','25 kg'],['chakula cha kuku wa mayai','leyas mash'],['growers']],
+growers:['feed','Growers Mash','Growers Mash',['50 kg'],['chakula cha kuku wanaokua'],['layers']],
+broiler:['feed','Broiler Starter','Broiler Starter',['50 kg','25 kg'],['chakula cha kuku wa nyama','broila'],['growers']],
+dairy:['feed','Dairy Meal','Dairy Meal',['50 kg'],["chakula cha ng'ombe wa maziwa"],[]],
+nd:['vet','Chanjo ya kideri','Newcastle vaccine',['100 ml'],['newcastle','kideri','chanjo ya kuku'],[]],
+worm:['vet','Dawa ya minyoo','Dewormer',['100 ml'],['minyoo','albendazole'],[]],
+maize:['seed','Mbegu ya mahindi','Maize seed',['2 kg'],['mahindi','maize'],[]],
+tomato:['seed','Mbegu ya nyanya','Tomato seed',['50 g'],['nyanya','tomato'],[]],
+urea:['fert','Mbolea ya Urea','Urea fertiliser',['50 kg','25 kg'],['urea'],['dap']],
+dap:['fert','Mbolea ya DAP','DAP fertiliser',['50 kg'],['dap'],['urea']],
+pump:['tool','Bomba la kupulizia','Knapsack sprayer',['16 L'],['sprayer','pampu','bomba'],[]],
+hoe:['tool','Jembe','Hoe',['1 pc'],['jembe','hoe'],[]],
+lamp:['tool','Taa ya kulea vifaranga','Chick brooder lamp',['1 pc'],['taa','brooder'],['drink']],
+drink:['tool','Chombo cha maji ya kuku','Poultry drinker',['5 L'],['drinker','chombo cha kuku'],['lamp']],
+incub:['tool','Mashine ya kutotolesha mayai','Egg incubator',['96 eggs'],['incubator','inkubeta','kutotolesha'],['lamp','drink']]};
+const A={usa:['Usa River',-3.367,36.867],tengeru:['Tengeru',-3.375,36.79],arusha:['Arusha mjini',-3.37,36.688],ngara:['Ngaramtoni',-3.312,36.612],kikatiti:['Kikatiti',-3.39,36.95],moshi:['Moshi',-3.345,37.34]};
+// name, area, lat, lng, hours [weekday, Saturday, Sunday], stock {product|size:[price, in stock, days since update]}
+const S0={
+punje:['Punje Njema','usa',-3.349,36.881,[[8,18],[8,17],null],{'layers|50 kg':[61500,1,0],'layers|50 kg|B':[63500,1,0],'layers|25 kg':[32000,1,0],'growers|50 kg':[58000,1,0],'broiler|50 kg':[74000,1,3],'dairy|50 kg':[41000,1,3],'nd|100 ml':[7500,1,1],'drink|5 L':[9000,1,8]}],
+jogoo:['Jogoo Saba Agrovet','usa',-3.371,36.873,[[7.5,18.5],[7.5,18.5],[9,13]],{'layers|50 kg':[64000,1,1],'layers|25 kg':[33500,1,1],'broiler|50 kg':[72500,1,1],'broiler|25 kg':[37500,1,1],'nd|100 ml':[7000,1,0],'worm|100 ml':[6000,1,0],'drink|5 L':[8500,1,2],'lamp|1 pc':[18000,1,6]}],
+ndoo:['Ndoo Tatu','usa',-3.383,36.852,[[8,17],[8,13],null],{'layers|50 kg':[62500,1,5],'layers|50 kg|B':[60500,1,5],'dap|50 kg':[94000,1,2,64000],'dairy|50 kg':[39500,1,5],'maize|2 kg':[14000,1,12],'urea|50 kg':[78000,1,2,59000],'urea|25 kg':[40000,1,2],'hoe|1 pc':[9500,1,20]}],
+korongo:['Korongo Feeds','usa',-3.357,36.843,[[8,18],[8,16],null],{'layers|50 kg':[60000,0,2],'growers|50 kg':[57000,1,2],'broiler|50 kg':[73000,1,2],'dairy|50 kg':[40500,1,2]}],
+zizi:['Duka la Zizi','tengeru',-3.378,36.794,[[8,18],[8,18],[10,14]],{'layers|50 kg':[59000,1,0],'layers|25 kg':[31000,1,0],'dairy|50 kg':[38500,1,0],'worm|100 ml':[5500,1,4],'maize|2 kg':[13500,1,4],'tomato|50 g':[12000,1,4],'pump|16 L':[48000,1,9]}],
+tisa:['Mbegu Tisa','tengeru',-3.364,36.806,[[8,17],[8,14],null],{'maize|2 kg':[13000,1,1],'tomato|50 g':[11500,1,1],'urea|50 kg':[76500,1,1,60500],'dap|50 kg':[92000,1,1,65500],'pump|16 L':[45000,1,1],'hoe|1 pc':[9000,1,1]}],
+kifaranga:['Kifaranga Kimoja','kikatiti',-3.394,36.946,[[8,18],[8,17],null],{'layers|50 kg':[63000,1,41],'growers|50 kg':[59000,1,52],'maize|2 kg':[14500,1,6],'lamp|1 pc':[16500,1,6]}],
+soko:['Shoka na Jembe','arusha',-3.372,36.69,[[8,18],[8,18],[9,13]],{'layers|50 kg':[58000,1,0],'broiler|50 kg':[70500,1,0],'urea|50 kg':[75000,1,0,58500],'dap|50 kg':[90000,1,0,63000],'pump|16 L':[43000,1,0],'hoe|1 pc':[8500,1,0],'tomato|50 g':[11000,1,0]}],
+kilima:['Mizani Farm Shop','ngara',-3.316,36.618,[[8,17.5],[8,15],null],{'layers|50 kg':[60500,1,3],'dairy|50 kg':[38000,1,3],'maize|2 kg':[13000,1,3]}],
+theluji:['Theluji Agro','moshi',-3.342,37.336,[[8,18],[8,16],null],{'incub|96 eggs':[420000,1,2],'lamp|1 pc':[17000,1,2],'layers|50 kg':[62000,1,2],'urea|50 kg':[77000,1,2]}]};
+// full key: product|size|brand|price type. Brands are placeholders: A, B, or none
+const NOBRAND=['hoe','lamp','drink','incub'];
+for(const x of Object.values(S0)){const o={};for(const [k,[p,st,d,sub]] of Object.entries(x[5])){const [a,z,b=NOBRAND.includes(a)?'':'A']=k.split('|');o[[a,z,b,'normal'].join('|')]=[p,st,d];if(sub)o[[a,z,b,'sub'].join('|')]=[sub,st,d]}x[5]=o}
+const NOW=14.5; // fixed demo clock: Saturday 26 December, 14:30, so both open and closed shops appear
+/* ---------- state ---------- */
+const DEF={lang:'sw',area:null,q:'',ids:[],pid:null,size:null,fixed:'',radius:10,brand:'A',type:'normal',sort:'near',open:false,pin:null,cmp:[],qty:1,text:null,find:'',off:false,saved:[]};
+let S={...DEF};
+const hot=window.claude&&window.claude.hot;
+const save=()=>{try{sessionStorage.setItem('agrifind',JSON.stringify(S))}catch{}};
+const $=i=>document.getElementById(i),t=()=>T[S.lang],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const li=()=>S.lang==='sw'?0:1,fmt=n=>n.toLocaleString('en-US'),pn=id=>P[id][1+li()];
+const sz=z=>{const [n,u]=z.split(' ');if(li())return u==='pc'?(n==='1'?'1 piece':n+' pieces'):z;return u==='kg'?`kilo ${n}`:u==='pc'?`kipande ${n}`:u==='eggs'?`mayai ${n}`:u==='L'?`lita ${n}`:u==='g'?`gramu ${n}`:u==='ml'?`ml ${n}`:z};
+/* ---------- rules ---------- */
+const dk=n=>li()?`${k1(n)} km`:`km ${k1(n)}`;
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))};
+const here=()=>A[S.area||'usa'],sd=id=>km(here()[1],here()[2],S0[id][2],S0[id][3]),k1=n=>n<10?n.toFixed(1):Math.round(n);
+const clock=h=>{const m=String(Math.round(h%1*60)).padStart(2,'0'),H=Math.floor(h);if(li())return `${H}:${m}`;const s=(H+5)%12+1,w=H<12?'asubuhi':H<16?'mchana':H<19?'jioni':'usiku';return `saa ${s}:${m} ${w} (${String(H).padStart(2,'0')}:${m})`};
+const status=id=>{const [wk,sa,su]=S0[id][4];if(S.off)return{off:1,txt:sa?`${t().hrs}: ${span(sa)}`:t().closed};if(sa&&NOW>=sa[0]&&NOW<sa[1])return{on:1,txt:`${t().open} ${t().till} ${clock(sa[1])}`};
+return{on:0,txt:`${t().closed}. ${t().opens} ${su?t().tom:t().mon}, ${clock((su||wk)[0])}`}};
+const span=h=>li()?`${clock(h[0])} – ${clock(h[1])}`:`${clock(h[0])} hadi ${clock(h[1])}`;
+const setOn=d=>{const x=new Date(2026,11,26-d);return `${x.getDate()}/${x.getMonth()+1}/${x.getFullYear()}`};// demo day: Saturday 26 December 2026
+const age=d=>d===0?t().today:d===1?t().yday:d>45?t().askd(d):d>14?t().old(d):t().days(d);
+const offers=(pid,size,r=S.radius,type=S.type)=>Object.keys(S0).flatMap(i=>Object.keys(S0[i][5]).filter(k=>k.startsWith(pid+'|'+size+'|')&&k.endsWith('|'+type)).map(k=>{const [price,stock,days]=S0[i][5][k];return{id:i,k,size,brand:k.split('|')[2],price,stock,days,old:days>14,ask:days>45,d:sd(i),st:status(i)}})).filter(o=>o.d<=r).sort((a,b)=>a.d-b.d);
+const inStock=(pid,r=S.radius)=>P[pid][3].flatMap(z=>offers(pid,z,r,'normal')).filter(o=>o.stock);
+const priced=l=>l.filter(o=>o.stock&&!o.old),lowest=l=>Math.min(...priced(l).map(o=>o.price));
+const K=()=>[S.pid,S.size,S.brand,S.type].join('|'),setK=k=>{[S.pid,S.size,S.brand,S.type]=k.split('|')},isSub=()=>S.type==='sub';
+const kgs=z=>{const m=/^(\d+) kg$/.exec(z);return m&&+m[1]},bn=b=>b?t().brand(b):'';
+const hasSub=()=>Object.values(S0).some(x=>Object.keys(x[5]).some(k=>k.startsWith(S.pid+'|'+S.size+'|')&&k.endsWith('sub')));
+const brandsIn=()=>{const m={};offers(S.pid,S.size).filter(o=>o.stock).forEach(o=>m[o.brand]=(m[o.brand]||0)+(o.old?.1:1));return Object.keys(m).sort((a,b)=>m[b]-m[a]||a.localeCompare(b))};
+const settle=()=>{if(isSub()&&!hasSub())S.type='normal';const b=brandsIn();if(b.length&&!b.includes(S.brand))S.brand=b[0]};// start on the brand most nearby shops sell
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const tri=s=>{const r=new Set;for(const w of norm(s).split(' ')){const x='  '+w+' ';for(let i=0;i<x.length-2;i++)r.add(x.slice(i,i+3))}return r};
+const sim=(a,b)=>{const x=tri(a),y=tri(b);let n=0;for(const g of x)if(y.has(g))n++;return n/(x.size+y.size-n||1)};
+const score=(q,names)=>{q=norm(q);if(!q)return 0;return Math.max(...names.map(n=>{const m=norm(n);if(m===q)return 1;if(q.length>1&&(' '+m).includes(' '+q))return .9;return sim(q,m)}))};
+const rank=(keys,names,q)=>keys.map(k=>[k,score(q,names(k))]).filter(x=>x[1]>=.28).sort((a,b)=>b[1]-a[1]);
+const findP=q=>rank(Object.keys(P),k=>[P[k][1],P[k][2],...P[k][4],...CATS[P[k][0]]],q),findS=q=>rank(Object.keys(S0),k=>[S0[k][0]],q);
+/* ---------- drawings ---------- */
+const I=(d,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ico={down:I('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),find:I('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),back:I('<path d="M15 5l-7 7 7 7"/>'),pin:I('<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>',20),shop:I('<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/>'),bag:I('<path d="M7 4h10l-1.500 3.500C19 11 19 17 17 20H7C5 17 5 11 8.500 7.500z"/>'),
+wa:I('<path d="M4 20l1.300-4.200A8.300 8.300 0 1 1 8.400 18.800z"/><path d="M8.500 11.500h7M8.500 14.500h4"/>')};
+const hen=(x,y,s,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M22 74v14m-6 0h12M42 74v14m-6 0h12" stroke="#a8321a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-4 28C2 44 18 44 34 38 42 34 42 22 46 12 50 2 66 2 70 14c3 10 2 24-2 36C62 68 46 78 30 78 8 78-6 60-4 28z" fill="${c}"/><path d="M12 50c10 16 30 14 38-2-12 4-26 6-38 2z" fill="#e9cfae"/><path d="M50 6c-3-9 5-9 6-4 2-7 9-5 8 1 6-3 8 3 4 7z" fill="#a8321a"/><path d="M71 18l12 5-12 4z" fill="#f08a1d"/><circle cx="62" cy="17" r="2.600" fill="#2a170e"/></g>`;
+const sack=(x,y,c,d,w)=>`<g transform="translate(${x} ${y})"><path d="M10 0h40l-5 12c14 18 16 50 8 72H7C-1 62 1 30 15 12z" fill="${c}"/><path d="M50 0l-5 12c14 18 16 50 8 72H38c10-26 6-54-2-72l3-12z" fill="${d}"/><rect x="12" y="36" width="32" height="24" rx="3" fill="#fff"/><path d="M18 44h20M18 52h13" stroke="#2a170e" stroke-width="3.500" stroke-linecap="round"/></g>`;
+const scene=`<svg class="scene" viewBox="0 0 430 270" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${'Farm shop with feed sacks and hens'}"><path d="M0 150C70 118 120 130 190 112s150-30 240 10v150H0z" fill="#e79a12"/><path d="M0 214h430v56H0z" fill="#a8321a"/><path d="M0 214h430v9H0z" fill="#c24a2c"/>
+<path d="M92 74h246v148H92z" fill="#fff6e4"/><path d="M300 74h38v148h-38z" fill="#ecd3b0"/><path d="M112 118h112v104H112z" fill="#4a2413"/><path d="M112 150h112M112 184h112" stroke="#8a4a26" stroke-width="5"/>${[118,138,158,178,198].map((x,i)=>`<rect x="${x}" y="${128}" width="13" height="20" rx="2" fill="${i%2?'#fbbf24':'#fff'}"/><rect x="${x+3}" y="162" width="13" height="20" rx="2" fill="${i%2?'#f08a1d':'#fbe3b5'}"/>`).join('')}
+<path d="M246 118h52v104h-52z" fill="#7a3517"/><path d="M253 126h38v40h-38z" fill="#8f4522"/><circle cx="289" cy="176" r="3.500" fill="#fbbf24"/>
+<path d="M78 74l16-32h242l16 32z" fill="#7d2412"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${78+i*39.14} 74h39.140v18a19.570 19.570 0 0 1-39.140 0z" fill="${i%2?'#fff':'#a8321a'}"/>`).join('')}
+<path d="M92 112h246v7H92z" fill="#2a170e" opacity=".12"/><path d="M136 12h158v36H136z" fill="#2a170e"/><text x="215" y="38" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="23" fill="#fbbf24">${NAME}</text>
+<path d="M20 234h110l12-8H34z" fill="#7d2412"/>${sack(20,148,'#fbe3b5','#e9c48a')}${sack(70,152,'#fbbf24','#dd9a0c')}${hen(338,162,.8)}${hen(278,198,.55,'#6d3316')}</svg>`;
+/* ---------- pieces ---------- */
+const topbar=(mid)=>`<div class="top"><button class="ic" data-a="back" aria-label="${t().back}">${ico.back}</button>${mid}<button class="lang" data-a="lang" aria-label="${li()?'Badilisha kwa Kiswahili':'Switch to English'}">${li()?'SW':'EN'}</button></div>`;
+const mini=()=>topbar(`<button class="mini" data-a="home">${ico.find}<span>${esc(S.q||t().ph)}</span></button>`);
+const stat=s=>s.off?`<span class="soft">${s.txt}</span>`:`<span class="st ${s.on?'on':'off'}"><i></i><span>${s.txt}</span></span>`;
+const waBtn=(id,k)=>`<button class="wa sq" data-a="msg" data-id="${id}" data-k="${k}" aria-label="${t().askwa}: ${S0[id][0]}">${ico.wa}</button>`;
+const offer=(o,low,near)=>{if(S.off||o.old)low=false;return `<article class="offer ${o.stock?'':'gone'}"><button class="main" data-a="shop" data-id="${o.id}" data-k="${o.k}">
+${o.stock&&(low||near)?`<span>${low?`<span class="tag">${t().cheapest}</span>`:''}${near?`<span class="tag b">${t().closest}</span>`:''}</span>`:''}
+<span class="pl"><span class="price">${o.stock?(o.ask?t().askp:`<small>TZS</small>${fmt(o.price)}`):t().out}</span><span class="dist">${dk(o.d)}</span></span>
+<b>${S0[o.id][0]}</b>${o.brand||isSub()?`<span class="sm">${[bn(o.brand),isSub()?t().sub:'',kgs(o.size)&&!o.ask?`${fmt(Math.round(o.price/kgs(o.size)))} ${t().per}`:''].filter(Boolean).join(', ')}</span>`:''}<span class="sm">${stat(o.st)}</span>${o.stock?`<span class="sm soft">${age(o.days)}</span>`:''}</button>${o.stock?waBtn(o.id,o.k):''}</article>`};
+const brandChips=()=>{const b=brandsIn();return b.length<2?'':`<div class="pad" style="padding-bottom:8px"><h2>${t().swb}</h2></div><div class="chips" style="padding-bottom:16px">${b.map(x=>`<button data-a="brand" data-id="${x}" aria-pressed="${x===S.brand}">${bn(x)}</button>`).join('')}</div>`};
+const others=()=>{const l=offers(S.pid,S.size).filter(o=>o.stock&&o.brand!==S.brand);return l.length?`<div class="pad group"><h2>${t().obr}</h2><p class="sm">${t().obrp}</p></div>${l.map(o=>offer(o)).join('')}`:''};
+const catBtns=()=>Object.keys(CATS).map(c=>`<button data-a="cat" data-id="${c}">${CATS[c][li()]}</button>`).join('');
+const prodRow=id=>{const o=inStock(id);return `<button class="item" data-a="prod" data-id="${id}">${ico.bag}<span style="flex:1"><b>${pn(id)}</b><br><span class="sm soft">${o.length?`${t().shopsn(new Set(o.map(x=>x.id)).size)}, ${dk(Math.min(...o.map(x=>x.d)))}`:t().none}</span></span>${priced(o).length?`<span style="text-align:right"><span class="sm soft">${sz(priced(o).sort((a,b)=>a.price-b.price)[0].size)}, ${t().from}</span><br><b class="p">${fmt(lowest(o))}</b></span>`:''}</button>`};
+const savedBtns=()=>S.saved.map(p=>`<button data-a="prod" data-id="${p}">${pn(p)}</button>`).join('');
+const areaBtn=()=>`<button class="where" data-a="area">${ico.pin}${S.area?`${t().near} ${A[S.area][0]}`:t().pick}</button>`;
+const wider=()=>[25,50,100].find(r=>r>S.radius);
+/* ---------- screens ---------- */
+const V={
+home(){return `<div class="home"><div class="top"><span class="brand">${NAME}</span><button class="lang" data-a="lang" aria-label="${li()?'Badilisha kwa Kiswahili':'Switch to English'}">${li()?'SW':'EN'}</button></div>
+<div class="mid"><h1 tabindex="-1">${t().ask}</h1><form class="sbox" id="form"><div class="sbar"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t().ask}" placeholder="${t().ph}" value="${esc(S.q)}"><button aria-label="${t().search}">${ico.find}</button></div><div class="sug" id="sug" hidden></div></form>
+${areaBtn()}${S.off?`<h2 style="text-align:center">${S.saved.length?t().saved:t().nosaved}</h2><div class="cats">${savedBtns()}</div>`:`<div class="cats">${catBtns()}</div>`}${S.saved.length&&!S.off?`<button class="btn" style="border-color:currentColor" data-a="install">${ico.down}${t().inst}</button>`:''}<button class="where onlyphone" data-a="about">${t().about}</button></div>${scene}</div>`},
+list(){ // several products fit the search
+if(!S.ids.length)return `${mini()}<div class="pad stackv"><h1 tabindex="-1">${esc(t().nof(S.q))}</h1><p>${t().nofp}</p><div class="cats" style="justify-content:start">${catBtns()}</div><button class="btn fill" data-a="home">${t().again}</button></div>`;
+return `${mini()}<div class="pad"><h1 tabindex="-1">${t().which}</h1>${areaBtn().replace('class="where"','class="where" style="padding:0;display:inline-flex"')}</div><div style="border-top:1px solid var(--line)">${S.ids.filter(p=>!S.off||S.saved.includes(p)).map(prodRow).join('')}</div>`},
+head(tab,all){settle();const z=P[S.pid][3];return `${mini()}<div class="pad" style="padding-block:6px 10px"><h1 tabindex="-1">${pn(S.pid)}</h1>${S.fixed?`<p class="sm soft">${esc(t().fix(S.fixed,pn(S.pid)))}</p>`:''}${areaBtn().replace('class="where"','class="where" style="padding:0;display:inline-flex"')}</div>
+<div class="chips">${z.map(x=>{const o=offers(S.pid,x).filter(y=>y.stock&&y.brand===S.brand),kg=/^(\d+) kg$/.exec(x);return `<button data-a="size" data-id="${x}" aria-pressed="${x===S.size}">${sz(x)}${kg&&priced(o).length&&z.length>1?` <span style="font-weight:400">${fmt(Math.round(lowest(o)/kg[1]))} ${t().per}</span>`:''}</button>`}).join('')}</div>
+${hasSub()?`<div class="two">${['normal','sub'].map(x=>`<button data-a="type" data-id="${x}" aria-pressed="${S.type===x}">${x==='sub'?t().sub:t().norm}</button>`).join('')}</div>${isSub()?`<p class="pad sm soft" style="padding-block:6px 4px">${t().subp}</p>`:''}`:''}${all.length?`<nav class="seg">${[['results','list'],['map','map'],['compare','cmp']].map(([h,k])=>`<a href="#${h}" data-a="tab" data-id="${h}" ${h===tab?'aria-current="page"':''}>${t()[k]}</a>`).join('')}</nav>`:''}`},
+empty(){const far=offers(S.pid,S.size,1e4).filter(o=>o.stock)[0],w=far&&[10,25,50,100].find(r=>r>=far.d&&r>S.radius),oz=P[S.pid][3].find(z=>z!==S.size&&offers(S.pid,z).some(o=>o.stock)),like=[...P[S.pid][5],...Object.keys(P).filter(k=>P[k][0]===P[S.pid][0]&&k!==S.pid)].filter((k,i,a)=>P[S.pid][0]!=='vet'&&(P[S.pid][0]!=='tool'||P[S.pid][5].includes(k))&&a.indexOf(k)===i&&inStock(k).length).slice(0,3);// never suggest a substitute for a veterinary product
+return `<div class="pad stackv" style="background:var(--maize);color:var(--onmaize);margin-top:10px;padding-block:22px"><svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true"><path d="M0 80h150" stroke="#a8321a" stroke-width="6"/>${hen(34,8,.8)}</svg><h2 style="font-size:22px">${t().nh(pn(S.pid),S.radius)}</h2>${far?`<p>${t().nnear(A[S0[far.id][1]][0],k1(far.d))}</p>`:''}
+${isSub()?`<button class="btn fill" data-a="type" data-id="normal">${t().tonorm}</button>`:''}${oz?`<button class="btn fill" data-a="size" data-id="${oz}">${t().othersize(sz(oz))}</button>`:''}${w?`<button class="btn fill" data-a="radius" data-id="${w}">${t().wide(w)}</button>`:''}<button class="btn" style="border-color:currentColor" data-a="area">${t().change}</button></div>
+${like.length?`<div class="pad" style="padding-bottom:6px"><h2>${t().simt}</h2></div>${like.map(prodRow).join('')}`:''}`},
+results(){settle();const have=offers(S.pid,S.size).filter(o=>o.stock&&o.brand===S.brand),h=V.head('results',have);if(!have.length)return h+V.empty();
+const low=lowest(have),nr=have[0].id;let l=S.open&&!S.off?have.filter(o=>o.st.on):have.slice();if(S.sort==='cheap'&&!S.off)l.sort((a,b)=>a.old-b.old||a.price-b.price||a.d-b.d);
+return `${h}${S.off?`<p class="pad sm" style="padding-bottom:0">${t().offc}</p>`:''}<div class="chips" style="padding-top:12px" ${S.off?'hidden':''}><button data-a="sort" data-id="near" aria-pressed="${S.sort==='near'}">${t().nearest}</button><button data-a="sort" data-id="cheap" aria-pressed="${S.sort==='cheap'}">${t().cheap}</button>${S.off?'':`<button data-a="open" aria-pressed="${S.open}">${t().opennow}</button>`}</div>
+<p class="pad sm soft" style="padding-block:8px 0">${S.brand?`<b>${bn(S.brand)}.</b> `:''}${have.length===1?t().found1(S.radius):t().found(have.length,S.radius)}</p>
+${l.length?l.map(o=>offer(o,o.price===low&&have.length>1,o.id===nr&&have.length>1)).join(''):`<div class="pad stackv"><p>${t().noopen}</p><button class="btn" data-a="open">${t().showall}</button></div>`}${others()}
+${S.radius<100?`<div class="pad"><button class="btn" style="width:100%" data-a="radius" data-id="${wider()}">${t().wide(wider())}</button></div>`:''}`},
+map(){settle();const all=offers(S.pid,S.size).filter(o=>o.stock&&o.brand===S.brand),have=all,h=V.head('map',have);if(!have.length)return h+V.empty();
+const sel=all.find(o=>o.id===S.pin)||have[0],R=S.radius,rr=d=>Math.sqrt(d/R)*45;// square-root scale keeps close shops apart
+const pos=(la,ln,d)=>{const y=-(la-here()[1]),x=(ln-here()[2])*Math.cos(la*Math.PI/180),g=Math.hypot(x,y)||1;return[50+x/g*rr(d),50+y/g*rr(d)]};
+const pts=all.map(o=>({o,p:pos(S0[o.id][2],S0[o.id][3],o.d)}));pts.forEach(q=>q.a=q.p.slice());
+for(let n=0;n<80;n++)for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const a=pts[i].p,b=pts[j].p;if(Math.abs(a[0]-b[0])<21&&Math.abs(a[1]-b[1])<11.5){const s=a[1]<=b[1]?-.4:.4;a[1]+=s;b[1]-=s}}const c=pts[i].p;if(Math.abs(c[0]-50)<18&&c[1]>41&&c[1]<65)c[1]+=c[1]<50?-.5:.5;c[0]=Math.max(11,Math.min(89,c[0]));c[1]=Math.max(6,Math.min(94,c[1]))}
+const rings=({10:[2,5,10],25:[2,10,25],50:[5,20,50],100:[10,40,100]})[R];
+return `${h}<div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${rings.map(r=>`<circle cx="50" cy="50" r="${rr(r)}" fill="var(--maize)" fill-opacity=".16" stroke="var(--soft)" stroke-width=".3" stroke-dasharray="1.200 1"/>`).join('')}${pts.map(q=>`<path d="M${q.a} L${q.p}" stroke="var(--strong)" stroke-width=".4"/><circle cx="${q.a[0]}" cy="${q.a[1]}" r=".9" fill="var(--strong)"/>`).join('')}<circle cx="50" cy="50" r="2" fill="var(--soil)"/></svg>
+${rings.map(r=>`<span class="soft" style="position:absolute;left:50%;top:${50-rr(r)}%;transform:translate(-50%,-50%);font-size:13px;background:var(--tint);padding:0 4px;border-radius:4px;line-height:1.2">${li()?r+' km':'km '+r}</span>`).join('')}<b style="position:absolute;left:50%;top:53%;transform:translateX(-50%);font-size:14px;color:var(--soil)">${t().you}</b>
+${pts.map(({o,p})=>`<button class="pin ${o.stock?'':'no'}" style="left:${p[0]}%;top:${p[1]}%" data-a="pin" data-id="${o.id}" aria-pressed="${o.id===sel.id}" aria-label="${S0[o.id][0]}, ${o.stock?(o.ask?t().askp:'TZS '+fmt(o.price)):t().out}, ${dk(o.d)}"><span>${o.stock?(o.ask?t().askp:fmt(o.price)):t().out}</span></button>`).join('')}</div>
+<p class="pad sm soft" style="padding-block:10px 0">${S.brand?`<b>${bn(S.brand)}.</b> `:''}${t().maphelp}</p>${offer(sel,have.length>1&&sel.price===lowest(have),have.length>1&&sel.id===have[0].id)}
+<div class="chips" style="padding-block:12px 18px"><span class="sm soft" style="align-self:center;flex:none">${t().within}</span>${[10,25,50,100].map(r=>`<button data-a="radius" data-id="${r}" aria-pressed="${r===R}">${r}</button>`).join('')}</div>${S.off?'':`<div class="pad stackv" style="gap:6px;padding-top:0"><a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=14/${A[S0[sel.id][1]][1]}/${A[S0[sel.id][1]][2]}">${ico.pin}${t().street}</a><p class="sm soft">${t().streetp}</p></div>`}${brandChips()}`},
+compare(){settle();const mine=offers(S.pid,S.size).filter(o=>o.stock&&o.brand===S.brand),have=priced(mine),olds=mine.filter(o=>o.old),h=V.head('compare',mine);if(!mine.length)return h+V.empty();
+const tail=(olds.length?`<div class="pad group"><h2>${t().oldh}</h2></div>${olds.map(o=>offer(o)).join('')}`:'')+others()+brandChips();if(!have.length)return `${h}<p class="verdict">${t().vnone}</p>${tail}`;
+const byP=have.slice().sort((a,b)=>a.price-b.price||a.d-b.d),lo=byP[0],nr=have[0];let ids=S.cmp.filter(i=>have.some(o=>o.id===i));if(!ids.length)ids=[...new Set([lo.id,nr.id,...byP.map(o=>o.id)])].slice(0,3);S.cmp=ids;
+const c=ids.map(i=>have.find(o=>o.id===i)).sort((a,b)=>a.price-b.price||a.d-b.d),best=c[0],near=c.slice().sort((a,b)=>a.d-b.d)[0],n=c.length,nm=o=>S0[o.id][0];
+const v=S.off?t().offc:have.length<2?t().vone:n<2?'':best.id===near.id?t().v1(nm(best)):best.price===near.price?t().vsame(nm(near)):t().v2(nm(best),fmt(near.price-best.price),(near.d>=10||best.d>=10?Math.round(best.d-near.d)||'0.5':(best.d-near.d).toFixed(1)),nm(near));
+const row=(l,f)=>`<div class="cmp" style="grid-template-columns:repeat(${n},minmax(0,1fr))"><div class="lab">${l}</div>${c.map((o,i)=>`<div ${i?'':'style="border-left:0"'}>${f(o)}</div>`).join('')}</div>`;
+return `${h}${v?`<p class="verdict">${S.brand?`<span style="font-size:15px">${bn(S.brand)}${isSub()?', '+t().sub:''}</span><br>`:''}${v}</p>`:''}${row(t().shop,o=>`<button data-a="shop" data-id="${o.id}" data-k="${o.k}" style="font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:center;min-height:44px">${nm(o)}</button>`)}
+${row(t().price+', TZS',o=>`<span class="big">${fmt(o.price)}</span>`)}${n>1&&!S.off?row(t().diff,o=>o.price===best.price?`<span class="tag" style="margin:0">${t().least}</span>`:`<b>+${fmt(o.price-best.price)}</b>`):''}${row(t().dist,o=>`<b style="font-size:17px">${dk(o.d)}</b>`)}${S.off?'':row(t().status,o=>`<span class="st ${o.st.on?'on':'off'}"><i></i>${o.st.on?t().open:t().closed}</span>`)}${row(t().age,o=>age(o.days))}
+<div class="cmp" style="grid-template-columns:repeat(${n},minmax(0,1fr));border:0">${c.map(o=>`<div style="border:0">${waBtn(o.id,o.k)}</div>`).join('')}</div>
+${have.length>1?`<div class="pad" style="padding-bottom:8px"><h2>${t().choose}</h2></div><div class="chips" style="flex-wrap:wrap;padding-bottom:22px">${byP.map(o=>`<button data-a="cmp" data-id="${o.id}" aria-pressed="${ids.includes(o.id)}">${nm(o)}</button>`).join('')}</div>`:''}${tail}`},
+shop(id){const s=S0[id],st=status(id),d=sd(id),keys=Object.keys(s[5]);let cur=K();if(S.off&&!s[5][cur]&&!S.pid)return V.unsaved(s[0]);if(!s[5][cur]||!s[5][cur][1]){const same=S.pid+'|'+S.size+'|';cur=keys.find(k=>k.startsWith(same)&&s[5][k][1])||keys.find(k=>s[5][k][1])}setK(cur);
+const [cp,cz,cb,ct]=cur.split('|'),kd=(z,b,y)=>[sz(z),bn(b),y==='sub'?t().sub:''].filter(Boolean).join(', '),f=S.find,vis=keys.filter(k=>{const p=k.split('|')[0];return !f||score(f,[P[p][1],P[p][2],...P[p][4]])>=.28}).sort((a,b)=>(b===cur)-(a===cur));
+const dy=h=>h?span(h):t().closed,tz=x=>x[2]>45?t().askp:`TZS ${fmt(x[0])}`;
+return `<div class="shophead">${topbar(`<span class="grow"></span><button class="ic" data-a="home" aria-label="${t().again}">${ico.find}</button>`)}<div class="pad stackv" style="padding-top:4px"><h1 tabindex="-1" style="font-size:32px">${s[0]}</h1><div>${stat(st).replace('class="soft"','').replace(' off"','"')}<br><b>${dk(d)}</b>, ${A[s[1]][0]}</div><button class="btn" style="border-color:currentColor;justify-self:start" data-a="dirs" data-id="${id}">${ico.pin}${t().dirs}</button></div></div>
+<div class="pad stackv" style="padding-bottom:12px"><h2>${t().prods}</h2><input class="find" id="find" type="search" autocomplete="off" aria-label="${t().findin}" placeholder="${t().findin}" value="${esc(f)}"></div>
+<div id="items">${items(id,vis,cur)}</div>
+<div class="pad stackv" style="padding-block:22px"><h2>${t().hours}</h2><div class="hours"><span>${t().wk}</span><b>${dy(s[4][0])}</b><span>${t().sat}</span><b>${dy(s[4][1])}</b><span>${t().sun}</span><b>${dy(s[4][2])}</b></div>${keys.some(k=>P[k.split('|')[0]][0]==='vet')?`<p class="sm soft">${t().vet}</p>`:''}</div><div style="flex:1"></div>
+<div class="bar"><div class="row sp"><span class="sm" style="line-height:1.3">${pn(cp)}, ${kd(cz,cb,ct)}</span><b style="font-size:20px;white-space:nowrap">${tz(s[5][cur])}</b></div><p class="sm soft" style="margin-top:-6px">${age(s[5][cur][2])}</p><button class="wa" data-a="msg" data-id="${id}" data-k="${cur}">${ico.wa}${t().askwa}</button></div>`},
+message(id){const o=S0[id][5][K()];if(!o)return V.shop(id);const txt=S.text??body(id);
+return `${topbar(`<b class="grow">${S0[id][0]}</b>`)}<div class="pad stackv"><div><h1 tabindex="-1">${t().msg}</h1><p class="soft">${t().msgp}</p></div>
+<div class="row sp"><b>${t().qty}</b><div class="step"><button data-a="qty" data-id="-1" aria-label="−1" ${S.qty<2||S.text!=null?'disabled':''}>−</button><output>${S.qty}</output><button data-a="qty" data-id="1" aria-label="+1" ${S.text!=null?'disabled':''}>+</button></div></div>
+<textarea id="text" aria-label="${t().msg}">${esc(txt)}</textarea><button id="reset" data-a="reset" style="min-height:44px;font-weight:600;text-decoration:underline" ${S.text==null?'hidden':''}>${t().reset}</button></div><div style="flex:1"></div>
+<div class="bar"><a class="wa" id="walink" target="_blank" rel="noopener" href="${wa(txt)}">${ico.wa}${t().openwa}</a><button class="btn" data-a="copy" id="copy">${t().copy}</button><p class="sm soft">${S.off?t().wanoteoff:t().wanote}</p></div>`},
+unsaved(name){return `${mini()}<div class="pad stackv"><h1 tabindex="-1">${t().uns(name)}</h1><p>${t().unsp}</p>${S.saved.length?`<h2>${t().saved}</h2><div class="cats" style="justify-content:start">${savedBtns()}</div>`:''}<button class="btn fill" data-a="net">${t().retry}</button></div>`}};
+const wa=x=>'https://wa.me/?text='+encodeURIComponent(x);
+const body=id=>{const [p,,d]=S0[id][5][K()];return t().msgt(S0[id][0],pn(S.pid),[sz(S.size),bn(S.brand)].filter(Boolean).join(', '),d>45?'':fmt(p)+(isSub()?`, ${t().sub.toLowerCase()}`:''),S.qty,setOn(d))};
+const items=(id,vis,cur)=>vis.length?vis.map(k=>{const [p,z,b,y]=k.split('|'),[pr,ok,dd]=S0[id][5][k];return `<button class="item" ${ok?`data-a="item" data-id="${k}" aria-pressed="${k===cur}"`:'disabled style="cursor:default"'}><span class="radio" ${ok?'':'style="opacity:.3"'}></span><span style="flex:1;line-height:1.35"><b>${pn(p)}</b><br><span class="sm soft">${[sz(z),bn(b)].filter(Boolean).join(', ')}${y==='sub'?`, <b>${t().sub}</b>`:''}${ok?'. '+age(dd):''}</span></span>${ok?`<b class="p">${dd>45?t().askp:fmt(pr)}</b>`:`<b class="soft">${t().out}</b>`}</button>`}).join(''):`<p class="pad">${t().nomatch}</p>`;
+/* ---------- notes ---------- */
+const DEMOS=[['Neema: layers mash','layers mash'],['Misspelled: “leyas mesh”','leyas mesh'],['Nothing nearby: egg incubator','incubator'],['Shop by name: jogoo saba','jogoo saba'],['Two fertiliser prices: DAP','dap'],['Unknown word: trekta','trekta']];
+const notes=x=>`<div class="notes"><h2 id="sheett" style="font-size:24px">${NAME}, first version</h2><p>Try a journey:</p><div>${DEMOS.map((d,i)=>`<button class="go" data-a="try" data-id="${i}">${d[0]}</button>`).join('')}</div>
+<button class="net" data-a="net" aria-pressed="false"><span>Pretend the phone is</span><b>${S.off?'Offline':'Online'}</b></button>
+<p><b>Guesses to confirm</b></p><ul><li>Demo area: Usa River and Arusha</li><li>Swahili hours show both clocks: saa 2:00 asubuhi (08:00)</li><li>First search covers 10 km, then 25, 50 and 100</li><li>It opens on the brand most nearby shops sell</li></ul>
+<p class="sm">The demo clock stays at Saturday 26 December, 14:30 so you can see open and closed shops. Distances are straight lines, and shop positions are invented.</p>${x||''}</div>`;
+/* ---------- moving around ---------- */
+let depth=0,route='home';
+const go=h=>{depth++;save();if(location.hash==='#'+h)draw();else location.hash=h};
+const parse=()=>{const [v,id]=location.hash.slice(1).split('-');if((v==='shop'||v==='message')&&S0[id]&&(v==='shop'||S.pid))return[v,id];if(v==='list')return[v];if(['results','map','compare'].includes(v)&&S.pid)return[v];return['home']};
+const draw=(keep)=>{const [v,id]=parse(),y=scrollY;route=v;document.documentElement.lang=S.lang;$('demo').textContent=t().demo;const tab=['results','map','compare'].includes(v);
+if(tab&&!S.off&&!S.saved.includes(S.pid))S.saved=[S.pid,...S.saved].slice(0,6);
+$('main').innerHTML=(S.off?`<div class="strip"><span><b>${t().offl}</b><br>${t().offs}</span></div>`:'')+(S.off&&(tab&&!S.saved.includes(S.pid)||v==='shop'&&!Object.keys(S0[id][5]).some(k=>S.saved.includes(k.split('|')[0]))||v==='list'&&!S.ids.some(p=>S.saved.includes(p)))?V.unsaved(v==='shop'?S0[id][0]:v==='list'?esc(S.q):pn(S.pid)):V[v](id));document.querySelectorAll('.net').forEach(b=>{b.setAttribute('aria-pressed',S.off);b.lastElementChild.textContent=S.off?'Offline':'Online'});if(!$('aside').innerHTML)$('aside').innerHTML=notes().replace('id="sheett"','');save();if(keep)scrollTo(0,y);else{scrollTo(0,0);$('main').querySelector('h1')?.focus({preventScroll:true})}};
+const sheet=h=>{$('sheet').innerHTML=h;if(!$('sheet').open)$('sheet').showModal()};
+let after=null;
+const askArea=(fn)=>{after=fn;sheet(`<div class="pad stackv" style="padding-block:22px"><h1 id="sheett">${t().wh}</h1><p>${t().whp}</p><button class="btn fill" data-a="setarea" data-id="usa">${ico.pin}${t().gps}</button><p class="sm soft">${t().gpsn}</p><h2>${t().or}</h2><div class="areas">${Object.keys(A).map(a=>`<button class="btn" data-a="setarea" data-id="${a}" ${a===S.area?'style="background:var(--maize);color:var(--onmaize)"':''}>${A[a][0]}</button>`).join('')}</div><button data-a="close" style="min-height:44px;font-weight:600;text-align:center">${t().clear}</button></div>`)};
+const withArea=fn=>S.area?fn():askArea(fn);
+const openP=(id,fixed='')=>withArea(()=>{const z=P[id][3];Object.assign(S,{type:'normal',brand:'A',pid:id,size:z.find(x=>offers(id,x,10,'normal').some(o=>o.stock))||z[0],fixed,cmp:[],pin:null,open:false,radius:10,sort:'near'});go('results')});
+const openS=id=>withArea(()=>{S.find='';go('shop-'+id)});
+const run=q=>{S.q=q.trim();if(!S.q)return;const p=findP(S.q),s=findS(S.q);if(s[0]&&s[0][1]>=.45&&s[0][1]>(p[0]?.[1]||0))return openS(s[0][0]);
+const hit=p.filter(x=>x[1]>=p[0][1]-.12);if(hit.length===1)return openP(hit[0][0],hit[0][1]<.9?S.q:'');withArea(()=>{S.radius=10;S.ids=hit.map(x=>x[0]);go('list')})};
+const suggest=()=>{const q=$('q').value,b=$('sug');S.q=q;if(norm(q).length<2){b.hidden=true;return}
+const l=[...findP(q).slice(0,4).map(([k,s])=>[s,`<button type="button" data-a="prod" data-id="${k}">${ico.bag}<b>${pn(k)}</b></button>`]),...findS(q).slice(0,2).map(([k,s])=>[s,`<button type="button" data-a="openshop" data-id="${k}">${ico.shop}<span><b>${S0[k][0]}</b><br><span class="sm soft">${t().shop}, ${A[S0[k][1]][0]}</span></span></button>`])].sort((a,b)=>b[0]-a[0]).slice(0,4);b.hidden=!l.length;b.innerHTML=l.map(x=>x[1]).join('')};
+const act={
+back(){if(depth>0){depth-=2;history.back()}else{location.hash='home'}},home(){go('home')},
+lang(){S.lang=li()?'sw':'en';S.text=null;draw(true)},area(){askArea(()=>draw())},about(){sheet(notes(`<button class="btn fill" data-a="close">${t().clear}</button>`))},close(){after=null;$('sheet').close()},
+setarea(id){S.area=id;S.cmp=[];S.pin=null;const f=after;after=null;$('sheet').close();f?f():draw()},
+cat(id){S.q=CATS[id][li()];withArea(()=>{S.radius=10;S.ids=Object.keys(P).filter(k=>P[k][0]===id);go('list')})},
+prod(id){if(route==='home'||!S.q)S.q=pn(id);openP(id)},openshop(id){S.q=S0[id][0];openS(id)},shop(id,b){if(b.dataset.k)setK(b.dataset.k);S.find='';go('shop-'+id)},
+tab(id){depth++;save()},size(z){S.size=z;S.cmp=[];S.pin=null;draw(true)},sort(k){S.sort=k;draw(true)},open(){S.open=!S.open;draw(true)},radius(r){S.radius=+r;S.cmp=[];S.pin=null;draw(true)},
+pin(id){S.pin=id;draw(true)},cmp(id){S.cmp=S.cmp.includes(id)?(S.cmp.length>1?S.cmp.filter(x=>x!==id):S.cmp):[...S.cmp.slice(-2),id];draw(true)},
+item(k){setK(k);draw(true)},dirs(id){S.pin=id;S.cmp=[];S.radius=[10,25,50,100].find(r=>r>=sd(id))||100;go('map')},
+type(y){S.type=y;S.cmp=[];S.pin=null;draw(true)},brand(b){S.brand=b;S.cmp=[];S.pin=null;draw(true)},
+msg(id,b){if(b.dataset.k)setK(b.dataset.k);S.qty=1;S.text=null;go('message-'+id)},
+qty(n){S.qty=Math.max(1,S.qty+ +n);draw(true)},reset(){S.text=null;draw(true)},net(){S.off=!S.off;S.open=false;if($('sheet').open)$('sheet').close();draw(true)},
+install(){sheet(`<div class="pad stackv" style="padding-block:24px"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#fbbf24"/>${hen(9,10,.62)}</svg><h1 id="sheett">${t().inst}</h1><p>${t().instp}</p><button class="btn fill" data-a="doinstall">${ico.down}${t().insta}</button><p class="sm soft" id="insn">${t().insti}</p><button data-a="close" style="min-height:44px;font-weight:600;text-align:center">${t().clear}</button></div>`)},doinstall(){$('insn').textContent=t().instd},
+async copy(){const b=$('copy');try{await navigator.clipboard.writeText($('text').value);b.textContent=t().copied}catch{b.textContent=t().copyfail}},
+try(i){after=null;$('sheet').close();S.area='usa';run(DEMOS[i][1])}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b.dataset.id,b)});
+document.addEventListener('submit',e=>{e.preventDefault();run($('q').value)});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='q')suggest();
+if(i==='find'){S.find=e.target.value;const id=parse()[1],cur=K();$('items').innerHTML=items(id,Object.keys(S0[id][5]).filter(k=>{const p=P[k.split('|')[0]];return !S.find.trim()||score(S.find,[p[1],p[2],...p[4]])>=.28}),cur)}
+if(i==='text'){S.text=e.target.value;$('walink').href=wa(S.text);$('reset').hidden=false;$('main').querySelectorAll('.step button').forEach(b=>b.disabled=true)}save()});
+addEventListener('hashchange',()=>draw());
+const start=d=>{try{S={...DEF,...JSON.parse(sessionStorage.getItem('agrifind')||'{}')}}catch{}if(d&&d.lang)S={...S,...d};if(![10,25,50,100].includes(S.radius))S.radius=10;draw()};
+if(hot?.snapshot)hot.snapshot(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>

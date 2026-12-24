@@ -1,0 +1,4 @@
+#!/bin/sh
+# commit-msg — git runs this after a message is written. `make hooks` turns it on.
+# Plain git, no extra tool to install, so it works from the first commit.
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check_commit_message.py" "$1"

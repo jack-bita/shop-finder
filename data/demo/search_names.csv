@@ -1,0 +1,163 @@
+product,language,kind,text
+layers-mash,sw,main,Chakula cha kuku wa mayai
+layers-mash,en,main,Layers mash
+layers-mash,sw,other,chakula cha kuku wanaotaga
+layers-mash,en,other,layers feed
+chick-mash,sw,main,Chakula cha vifaranga
+chick-mash,en,main,Chick mash
+chick-mash,sw,other,chakula cha vifaranga wa mayai
+chick-mash,en,other,chick starter
+growers-mash,sw,main,Chakula cha kuku wanaokua
+growers-mash,en,main,Growers mash
+growers-mash,sw,other,chakula cha kukuzia kuku
+broiler-starter,sw,main,Chakula cha kuku wa nyama cha kuanzia
+broiler-starter,en,main,Broiler starter
+broiler-starter,sw,other,chakula cha broiler cha kuanzia
+broiler-finisher,sw,main,Chakula cha kuku wa nyama cha kumalizia
+broiler-finisher,en,main,Broiler finisher
+broiler-finisher,sw,other,chakula cha broiler cha kumalizia
+dairy-meal,sw,main,Chakula cha ng'ombe wa maziwa
+dairy-meal,en,main,Dairy meal
+dairy-meal,sw,other,chakula cha ngombe wa maziwa
+pig-feed,sw,main,Chakula cha nguruwe
+pig-feed,en,main,Pig feed
+pig-feed,en,other,sow and weaner
+maize-bran,sw,main,Pumba za mahindi
+maize-bran,en,main,Maize bran
+maize-bran,sw,other,pumba ya mahindi
+sunflower-seed-cake,sw,main,Mashudu ya alizeti
+sunflower-seed-cake,en,main,Sunflower seed cake
+sunflower-seed-cake,en,other,sunflower cake
+sunflower-seed-cake,en,other,sunflower meal
+sunflower-seed-cake,sw,other,mashudu
+feed-limestone,sw,main,Chokaa ya mifugo
+feed-limestone,en,main,Feed limestone
+feed-limestone,sw,other,chokaa ya kuku
+feed-limestone,en,other,limestone
+feed-limestone,en,other,lime
+mineral-lick-block,sw,main,Jiwe la madini la kulamba
+mineral-lick-block,en,main,Mineral lick block
+mineral-lick-block,en,other,mineral lick
+mineral-lick-block,sw,other,jiwe la chumvi
+mineral-lick-block,sw,other,madini ya kulamba
+fish-feed,sw,main,Chakula cha samaki
+fish-feed,en,main,Fish feed
+fish-feed,en,other,fish pellets
+newcastle-disease-vaccine,sw,main,Chanjo ya kideri (Newcastle)
+newcastle-disease-vaccine,en,main,Newcastle disease vaccine
+newcastle-disease-vaccine,sw,other,chanjo ya kideri
+newcastle-disease-vaccine,sw,other,chanjo ya mdondo
+newcastle-disease-vaccine,en,other,newcastle vaccine
+livestock-dewormer-liquid,sw,main,Dawa ya minyoo ya mifugo (ya maji)
+livestock-dewormer-liquid,en,main,"Livestock dewormer, liquid"
+livestock-dewormer-liquid,en,other,dewormer
+livestock-dewormer-liquid,sw,other,dawa ya minyoo
+livestock-dip-for-ticks,sw,main,Dawa ya kuogesha mifugo (kupe)
+livestock-dip-for-ticks,en,main,Livestock dip for ticks
+livestock-dip-for-ticks,en,other,acaricide
+livestock-dip-for-ticks,sw,other,dawa ya kupe
+livestock-dip-for-ticks,sw,other,dawa ya kuogesha
+poultry-vitamins-powder,sw,main,Vitamini za kuku (za unga)
+poultry-vitamins-powder,en,main,"Poultry vitamins, powder"
+poultry-vitamins-powder,en,other,poultry vitamins
+poultry-vitamins-powder,sw,other,vitamini ya kuku
+animal-house-disinfectant,sw,main,Dawa ya kuua vijidudu bandani
+animal-house-disinfectant,en,main,Animal house disinfectant
+animal-house-disinfectant,en,other,disinfectant
+animal-house-disinfectant,sw,other,dawa ya kusafisha banda
+teat-dip,sw,main,Dawa ya kuchovya chuchu
+teat-dip,en,main,Teat dip
+teat-dip,sw,other,dawa ya chuchu za ngombe
+livestock-syringe,sw,main,Bomba la sindano la mifugo
+livestock-syringe,en,main,Livestock syringe
+livestock-syringe,en,other,syringe
+livestock-syringe,sw,other,sindano ya mifugo
+hybrid-maize-seed,sw,main,Mbegu ya mahindi chotara
+hybrid-maize-seed,en,main,Hybrid maize seed
+hybrid-maize-seed,en,other,hybrid maize
+hybrid-maize-seed,sw,other,mbegu za mahindi
+hybrid-maize-seed,sw,other,mbegu chotara
+open-pollinated-maize-seed,sw,main,Mbegu ya mahindi OPV
+open-pollinated-maize-seed,en,main,Open-pollinated maize seed
+open-pollinated-maize-seed,en,other,OPV maize
+open-pollinated-maize-seed,sw,other,mbegu za mahindi
+open-pollinated-maize-seed,sw,other,mbegu ya kawaida ya mahindi
+bean-seed,sw,main,Mbegu ya maharage
+bean-seed,en,main,Bean seed
+bean-seed,sw,other,mbegu za maharage
+sunflower-seed-for-planting,sw,main,Mbegu ya alizeti
+sunflower-seed-for-planting,en,main,Sunflower seed for planting
+sunflower-seed-for-planting,en,other,sunflower seed
+sunflower-seed-for-planting,sw,other,mbegu za alizeti
+tomato-seed,sw,main,Mbegu ya nyanya
+tomato-seed,en,main,Tomato seed
+tomato-seed,sw,other,mbegu za nyanya
+onion-seed,sw,main,Mbegu ya kitunguu
+onion-seed,en,main,Onion seed
+onion-seed,sw,other,mbegu za vitunguu
+collard-greens-seed,sw,main,Mbegu ya sukuma wiki
+collard-greens-seed,en,main,Collard greens seed
+collard-greens-seed,en,other,kale seed
+collard-greens-seed,sw,other,mbegu za sukuma
+collard-greens-seed,sw,other,sukuma wiki
+cabbage-seed,sw,main,Mbegu ya kabichi
+cabbage-seed,en,main,Cabbage seed
+cabbage-seed,sw,other,mbegu za kabichi
+dap-planting-fertiliser,sw,main,Mbolea ya DAP (ya kupandia)
+dap-planting-fertiliser,en,main,DAP planting fertiliser
+dap-planting-fertiliser,en,other,DAP
+dap-planting-fertiliser,sw,other,mbolea ya kupandia
+urea-top-dressing-fertiliser,sw,main,Mbolea ya Urea (ya kukuzia)
+urea-top-dressing-fertiliser,en,main,Urea top-dressing fertiliser
+urea-top-dressing-fertiliser,en,other,urea
+urea-top-dressing-fertiliser,sw,other,mbolea ya kukuzia
+can-top-dressing-fertiliser,sw,main,Mbolea ya CAN (ya kukuzia)
+can-top-dressing-fertiliser,en,main,CAN top-dressing fertiliser
+can-top-dressing-fertiliser,en,other,CAN
+can-top-dressing-fertiliser,sw,other,mbolea ya kukuzia
+sa-ammonium-sulphate-fertiliser,sw,main,Mbolea ya SA (ya kukuzia)
+sa-ammonium-sulphate-fertiliser,en,main,SA (ammonium sulphate) fertiliser
+sa-ammonium-sulphate-fertiliser,en,other,SA
+sa-ammonium-sulphate-fertiliser,en,other,sulphate of ammonia
+sa-ammonium-sulphate-fertiliser,sw,other,mbolea ya kukuzia
+npk-compound-fertiliser,sw,main,Mbolea ya NPK
+npk-compound-fertiliser,en,main,NPK compound fertiliser
+npk-compound-fertiliser,en,other,NPK
+npk-compound-fertiliser,sw,other,mbolea ya kupandia
+hand-hoe,sw,main,Jembe la mkono
+hand-hoe,en,main,Hand hoe
+hand-hoe,en,other,hoe
+hand-hoe,sw,other,jembe
+machete,sw,main,Panga
+machete,en,main,Machete
+machete,sw,other,panga la shamba
+garden-rake,sw,main,Reki ya chuma
+garden-rake,en,main,Garden rake
+garden-rake,en,other,rake
+garden-rake,sw,other,reki
+shovel,sw,main,Koleo
+shovel,en,main,Shovel
+shovel,en,other,spade
+shovel,sw,other,chepe
+shovel,sw,other,sepetu
+wheelbarrow,sw,main,Toroli
+wheelbarrow,en,main,Wheelbarrow
+wheelbarrow,sw,other,toroli la mkono
+knapsack-sprayer,sw,main,Pampu ya kupulizia dawa ya mgongoni
+knapsack-sprayer,en,main,Knapsack sprayer
+knapsack-sprayer,sw,other,bomba la kupulizia dawa
+knapsack-sprayer,en,other,sprayer
+watering-can,sw,main,Ndoo ya kumwagilia
+watering-can,en,main,Watering can
+watering-can,sw,other,keni ya kumwagilia
+pruning-shears,sw,main,Mkasi wa kupogolea
+pruning-shears,en,main,Pruning shears
+pruning-shears,en,other,secateurs
+pruning-shears,sw,other,mkasi wa matawi
+chicken-feeder,sw,main,Chombo cha kulishia kuku
+chicken-feeder,en,main,Chicken feeder
+chicken-feeder,sw,other,feeder ya kuku
+chicken-drinker,sw,main,Chombo cha maji cha kuku
+chicken-drinker,en,main,Chicken drinker
+chicken-drinker,sw,other,drinker ya kuku
+chicken-drinker,sw,other,kinywesheo cha kuku

@@ -1,0 +1,49 @@
+# What git must never track: secrets, real data, and anything a tool can rebuild.
+
+# Secrets: every .env file except the example.
+.env
+.env.*
+!.env.example
+
+# Real shop data and personal notes: only on Jack's laptop.
+/private/*
+!/private/README.md
+
+# Claude Code: machine-only settings and personal notes.
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+backend/staticfiles/
+
+# Node and Next.js
+node_modules/
+.next/
+frontend/next-env.d.ts
+coverage/
+*.tsbuildinfo
+.pnpm-store/
+frontend/test-results/
+frontend/playwright-report/
+
+# Logs, editors, operating systems
+*.log
+*.pid
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json

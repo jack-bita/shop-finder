@@ -1,0 +1,32 @@
+# ci.yml: the checks every pull request must pass before it can merge into main.
+# The list of checks lives in the Makefile, not here: each job prepares a clean machine and calls the
+# target a laptop runs, so the two can't drift apart. FND-5 adds the `backend` and `frontend` jobs.
+# A job's name is its check's name, and .github/rulesets/main.json requires it: change both together.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The default token can only read the repo: no job here writes anything to GitHub.
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run. On main each merge has a group of its own.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Pinned to the exact commit of a release: a tag can be moved to other code, a commit can't.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the guard, the plan and the docs
+        run: make check-tools

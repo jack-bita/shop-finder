@@ -1,0 +1,52 @@
+code,product,brand,size,unit,package,size_means
+FED-001,layers-mash,Yai Kumi,50,kg,bag,contents
+FED-015,layers-mash,Mbawa Mbili,50,kg,bag,contents
+FED-002,layers-mash,Yai Kumi,25,kg,bag,contents
+FED-003,layers-mash,Yai Kumi,10,kg,bag,contents
+FED-004,chick-mash,Yai Kumi,50,kg,bag,contents
+FED-016,chick-mash,Mbawa Mbili,50,kg,bag,contents
+FED-005,growers-mash,,50,kg,bag,contents
+FED-006,broiler-starter,Yai Kumi,50,kg,bag,contents
+FED-017,broiler-starter,Mbawa Mbili,50,kg,bag,contents
+FED-007,broiler-finisher,,50,kg,bag,contents
+FED-008,dairy-meal,,50,kg,bag,contents
+FED-009,pig-feed,,50,kg,bag,contents
+FED-010,maize-bran,,50,kg,sack,contents
+FED-011,sunflower-seed-cake,,50,kg,sack,contents
+FED-012,feed-limestone,,5,kg,bag,contents
+FED-013,mineral-lick-block,,2,kg,piece,contents
+FED-014,fish-feed,,20,kg,bag,contents
+VET-001,newcastle-disease-vaccine,,1,piece,bottle,contents
+VET-002,livestock-dewormer-liquid,,100,ml,bottle,contents
+VET-003,livestock-dewormer-liquid,,1,L,bottle,contents
+VET-004,livestock-dip-for-ticks,,100,ml,bottle,contents
+VET-005,livestock-dip-for-ticks,,1,L,bottle,contents
+VET-006,poultry-vitamins-powder,,100,g,packet,contents
+VET-007,animal-house-disinfectant,,1,L,bottle,contents
+VET-008,teat-dip,,1,L,bottle,contents
+VET-009,livestock-syringe,,10,ml,piece,capacity
+SED-001,hybrid-maize-seed,,2,kg,bag,contents
+SED-002,open-pollinated-maize-seed,,2,kg,bag,contents
+SED-003,bean-seed,,2,kg,bag,contents
+SED-004,sunflower-seed-for-planting,,2,kg,bag,contents
+SED-005,tomato-seed,,10,g,packet,contents
+SED-006,onion-seed,,100,g,tin,contents
+SED-007,collard-greens-seed,,50,g,packet,contents
+SED-008,cabbage-seed,,10,g,packet,contents
+FER-001,dap-planting-fertiliser,,50,kg,bag,contents
+FER-002,dap-planting-fertiliser,,25,kg,bag,contents
+FER-003,urea-top-dressing-fertiliser,,50,kg,bag,contents
+FER-004,urea-top-dressing-fertiliser,,25,kg,bag,contents
+FER-005,can-top-dressing-fertiliser,,50,kg,bag,contents
+FER-006,sa-ammonium-sulphate-fertiliser,,50,kg,bag,contents
+FER-007,npk-compound-fertiliser,,25,kg,bag,contents
+TOL-001,hand-hoe,,1,piece,piece,contents
+TOL-002,machete,,1,piece,piece,contents
+TOL-003,garden-rake,,1,piece,piece,contents
+TOL-004,shovel,,1,piece,piece,contents
+TOL-005,wheelbarrow,,65,L,piece,capacity
+TOL-006,knapsack-sprayer,,16,L,piece,capacity
+TOL-007,watering-can,,10,L,piece,capacity
+TOL-008,pruning-shears,,1,piece,piece,contents
+TOL-009,chicken-feeder,,5,kg,piece,capacity
+TOL-010,chicken-drinker,,5,L,piece,capacity

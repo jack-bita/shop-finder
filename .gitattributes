@@ -1,0 +1,13 @@
+# Every text file keeps LF line endings: Windows tools write CRLF, which breaks shell scripts and hooks.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.gif binary
+*.woff2 binary
+# Generated files are folded in pull requests. shared/openapi.json is not: an API change should be read.
+frontend/src/api/schema.d.ts linguist-generated=true
+backend/uv.lock linguist-generated=true
+frontend/pnpm-lock.yaml linguist-generated=true
+docs/prototype/** linguist-documentation
