@@ -8,6 +8,7 @@ description = "The rules, the data and the API of the site"
 requires-python = "==3.14.*"
 dependencies = [
     "django>=6.1.4,<6.2",
+    "djangorestframework>=3.18.3,<3.19",
 ]
 
 [dependency-groups]
@@ -23,7 +24,7 @@ package = false
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 pythonpath = ["."]
-testpaths = ["tests"]
+testpaths = ["tests", "apps"]
 addopts = ["--strict-markers", "--strict-config"]
 # A warning is tomorrow's breakage, so it fails today.
 filterwarnings = ["error"]

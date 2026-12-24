@@ -13,7 +13,10 @@ DEBUG = False
 
 # ADR-0012: Django's own login app stays out until FND-6 brings our account model. With no DATABASES
 # either (FND-4 adds it), nobody can create Django's user table by accident.
-INSTALLED_APPS: list[str] = []
+INSTALLED_APPS = [
+    "rest_framework",
+    "apps.core",
+]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -27,3 +30,15 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Times are kept in UTC. "Today" and "open now" use Tanzania's time, through the clock in core (FND-6).
 USE_TZ = True
 TIME_ZONE = "UTC"
+
+REST_FRAMEWORK = {
+    # Closed by default: a route is public only when it says so, so a forgotten line hides data
+    # instead of leaking it (R5, R6).
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    # Nobody can log in before our account model exists (FND-6), so DRF must not look for Django's own.
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "UNAUTHENTICATED_USER": None,
+    # JSON in, JSON out. DRF's web pages for trying the API need the login app and templates.
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+}

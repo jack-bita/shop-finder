@@ -1,0 +1,9 @@
+"""The health route: the one address that says whether the backend is alive."""
+
+from django.test import Client
+
+
+def test_health_returns_ok(client: Client) -> None:
+    response = client.get("/api/v1/health/")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
