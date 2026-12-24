@@ -19,9 +19,9 @@
 **Build:** `backend/` with Python 3.14, Django 6.1, DRF; `config/settings/{base,dev,test,prod}.py`; the ten empty apps of 03 with a header each; import-linter contracts for the layers; `GET /api/v1/health/`; ruff, mypy, pytest; `core.brand` reading `shared/brand.json`. Add `check-backend`, `test` and `fmt` to the Makefile.
 **Watch out:** no `migrate` before FND-6; the guard refuses it.
 **Done when:**
-- [ ] `make check` runs lint, types, layers and tests.
-- [ ] An import that climbs a layer turns it red (try it, then undo it).
-- [ ] `make check` proves the name is read from `shared/brand.json`.
+- [x] `make check` runs lint, types, layers and tests.
+- [x] An import that climbs a layer turns it red (try it, then undo it).
+- [x] `make check` proves the name is read from `shared/brand.json`.
 **Tests:** `test_health_returns_ok` · `test_brand_name_comes_from_the_shared_file`
 
 ### FND-3 · Frontend skeleton
