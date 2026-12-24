@@ -2,6 +2,7 @@
 
 import path from "node:path";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 // The top of the repo. shared/brand.json sits there, outside frontend/, and Next.js reads and packs
 // only files below this folder. So the built server lands in .next/standalone/frontend/server.js.
@@ -16,4 +17,5 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 };
 
-export default nextConfig;
+// Connects src/i18n/request.ts: which language a page is in, and its word book.
+export default createNextIntlPlugin()(nextConfig);

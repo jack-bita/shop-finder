@@ -9,3 +9,9 @@ minimumReleaseAge: 10080
 peerDependencyRules:
   allowedVersions:
     eslint: "10"
+
+# A package may run a script of its own on this machine only with a yes here. These two are a no:
+# next-intl brings them for collecting texts out of the code, and our texts live in messages/.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false

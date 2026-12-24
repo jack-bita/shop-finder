@@ -3,7 +3,8 @@
 # Recipe lines start with a real tab.
 
 .PHONY: help check check-tools check-backend lint-backend types-backend layers-backend test-backend \
-	check-frontend install-frontend lint-frontend format-frontend types-frontend build-frontend test fmt hooks
+	check-frontend install-frontend lint-frontend format-frontend types-frontend test-frontend build-frontend \
+	test fmt hooks
 .DEFAULT_GOAL := help
 
 help: ## list the commands
@@ -37,7 +38,7 @@ layers-backend:
 test-backend:
 	$(UV_RUN) pytest
 
-check-frontend: lint-frontend format-frontend types-frontend build-frontend ## only the frontend: lint, layout, types and build
+check-frontend: lint-frontend format-frontend types-frontend test-frontend build-frontend ## only the frontend: lint, layout, types, tests and build
 
 # --frozen-lockfile: stop when pnpm-lock.yaml no longer matches package.json, instead of quietly changing it.
 install-frontend:
@@ -52,11 +53,14 @@ format-frontend: install-frontend
 types-frontend: install-frontend
 	cd frontend && pnpm typecheck
 
+test-frontend: install-frontend
+	cd frontend && pnpm test
+
 # After the types, never beside them: both write to frontend/.next.
 build-frontend: types-frontend
 	cd frontend && pnpm build
 
-test: test-backend ## run the tests
+test: test-backend test-frontend ## run the tests
 
 # --exit-zero: a mistake that ruff can't fix is listed, but doesn't stop the layout from being fixed.
 fmt: install-frontend ## fix the layout of the code, and the mistakes a tool can fix safely
