@@ -41,8 +41,8 @@
 **Build:** `compose.dev.yml` with PostGIS (`postgis/postgis:18-3.7-alpine`), Redis, Mailpit (catches emails on the laptop) and Caddy at `localhost:8090`; Django and Next.js run on the laptop; `.env.example`; `make dev`, `make down`; "Run it locally" in the README.
 **Watch out:** MPC's stack may run on the same laptop: choose other ports and another Compose project name. Caddy reaches the laptop through `host.docker.internal`.
 **Done when:**
-- [ ] From a fresh clone, following only the README, the site and `/api/v1/health/` answer at `localhost:8090`.
-- [ ] Django reaches PostgreSQL and Redis; the health answer says so.
+- [x] From a fresh clone, following only the README, the site and `/api/v1/health/` answer at `localhost:8090`.
+- [x] Django reaches PostgreSQL and Redis; the health answer says so.
 **Tests:** `test_health_names_a_part_that_is_down`
 
 ### FND-5 · CI runs every check
