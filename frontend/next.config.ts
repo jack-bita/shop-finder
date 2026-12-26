@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: repoRoot,
   turbopack: { root: repoRoot },
+  // `next dev` would write frontend/AGENTS.md, with orders for AI tools. This repo's rules are in CLAUDE.md.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   // Strangers don't need to know what the server runs on.
   poweredByHeader: false,
 };

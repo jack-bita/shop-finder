@@ -2,13 +2,38 @@
 # It starts small on purpose: each card adds its own part, so a listed command always works.
 # Recipe lines start with a real tab.
 
-.PHONY: help check check-tools check-backend lint-backend types-backend layers-backend test-backend \
+.PHONY: help dev dev-backend dev-frontend services down \
+	check check-tools check-backend lint-backend types-backend layers-backend test-backend \
 	check-frontend install-frontend lint-frontend format-frontend types-frontend test-frontend build-frontend \
 	test fmt hooks
 .DEFAULT_GOAL := help
 
 help: ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
+
+COMPOSE := docker compose -f compose.dev.yml
+
+# The containers first, then Django and Next.js side by side in this terminal. Ctrl+C stops those two.
+# --wait: go on when the containers answer, not when they have only been started.
+dev: ## start everything at http://localhost:8090
+	$(COMPOSE) up -d --wait
+	$(MAKE) --no-print-directory -j2 dev-backend dev-frontend
+
+# 0.0.0.0 in both: Caddy comes from its container, over Docker's network, not from this laptop's own address.
+# So on plain Ubuntu, others on the same Wi-Fi can open these two ports: work on a network you trust.
+dev-backend:
+	$(UV_RUN) python manage.py runserver 0.0.0.0:8001
+
+# On 127.0.0.1, Next.js would also send the Swahili home page to itself forever.
+dev-frontend: install-frontend
+	cd frontend && pnpm dev --hostname 0.0.0.0 --port 3001
+
+services: ## start only the database and Redis
+	$(COMPOSE) up -d --wait postgres redis
+
+# Never `down -v` here: that deletes the database too.
+down: ## stop the containers; the data stays
+	$(COMPOSE) down
 
 # CI runs only check-tools until FND-5 adds the backend and frontend jobs.
 # The parts don't depend on each other: `make -j4 -O check` runs them side by side and keeps their output apart.
@@ -22,7 +47,8 @@ check-tools: ## only the guard, the message checks, the plan and the docs
 check-backend: lint-backend types-backend layers-backend test-backend ## only the backend: lint, types, layers and tests
 
 # --locked: stop when uv.lock no longer matches pyproject.toml, instead of quietly changing it.
-UV_RUN := cd backend && uv run --locked
+# A .env, when there is one, moves the ports for Django as it does for Compose.
+UV_RUN := cd backend && uv run --locked $(if $(wildcard .env),--env-file ../.env)
 
 lint-backend:
 	$(UV_RUN) ruff check .
@@ -35,7 +61,8 @@ types-backend:
 layers-backend:
 	$(UV_RUN) lint-imports
 
-test-backend:
+# The tests use the real database and Redis, so they start them first. Already running? That takes a second.
+test-backend: services
 	$(UV_RUN) pytest
 
 check-frontend: lint-frontend format-frontend types-frontend test-frontend build-frontend ## only the frontend: lint, layout, types, tests and build

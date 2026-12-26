@@ -1,0 +1,24 @@
+# Caddyfile.dev: the front door on a laptop, http://localhost:8090. It sends each request to Django or
+# to Next.js, so the pages and the API share one address, as on the server (ADR-0012: the login cookie).
+#
+# compose.dev.yml hands this file to Caddy. After a change: make down, then make dev.
+{
+	# Plain http: a laptop has no certificate.
+	auto_https off
+	# Nobody changes the rules while Caddy runs: this file is the only place.
+	admin off
+	persist_config off
+}
+
+:8080 {
+	# Django's addresses. frontend/src/proxy.ts leaves out the same four: change both together.
+	@django path_regexp ^/(api|_allauth|admin|static)(/|$)
+	handle @django {
+		reverse_proxy host.docker.internal:8001
+	}
+
+	# Everything else is a page.
+	handle {
+		reverse_proxy host.docker.internal:3001
+	}
+}

@@ -38,18 +38,18 @@
 ### FND-4 · Local stack like production
 `M` · Claude-led · after FND-2, FND-3 · branch `chore/fnd-4-local-stack`
 **Learn:** Docker Compose; a reverse proxy; why one address matters for cookies.
-**Build:** `compose.dev.yml` with PostGIS (`postgis/postgis:18-3.7-alpine`), Redis, Mailpit (catches emails on the laptop) and Caddy at `localhost:8080`; Django and Next.js run on the laptop; `.env.example`; `make dev`, `make down`; "Run it locally" in the README.
+**Build:** `compose.dev.yml` with PostGIS (`postgis/postgis:18-3.7-alpine`), Redis, Mailpit (catches emails on the laptop) and Caddy at `localhost:8090`; Django and Next.js run on the laptop; `.env.example`; `make dev`, `make down`; "Run it locally" in the README.
 **Watch out:** MPC's stack may run on the same laptop: choose other ports and another Compose project name. Caddy reaches the laptop through `host.docker.internal`.
 **Done when:**
-- [ ] From a fresh clone, following only the README, the site and `/api/v1/health/` answer at `localhost:8080`.
-- [ ] Django reaches PostgreSQL and Redis; the health answer says so.
+- [x] From a fresh clone, following only the README, the site and `/api/v1/health/` answer at `localhost:8090`.
+- [x] Django reaches PostgreSQL and Redis; the health answer says so.
 **Tests:** `test_health_names_a_part_that_is_down`
 
 ### FND-5 · CI runs every check
 `S` · Claude-led · after FND-4 · branch `ci/fnd-5-ci`
-**Learn:** CI jobs, service containers and caches.
-**Build:** `backend` (with PostGIS and Redis beside it) and `frontend` jobs that call the Makefile; both added to the ruleset; Dependabot weekly, grouped, with a 7-day wait.
-**Watch out:** change the ruleset file and apply it in the same task, or a merge waits for a check that never comes.
+**Learn:** CI jobs, containers in CI, and caches.
+**Build:** `backend` (`make` starts PostGIS and Redis from `compose.dev.yml`, so CI tests on the laptop's versions) and `frontend` jobs that call the Makefile; both added to the ruleset; Dependabot weekly, grouped, with a 7-day wait.
+**Watch out:** the backend job installs `gdal-bin`, or Django can't start. Change the ruleset file and apply it in the same task, or a merge waits for a check that never comes.
 **Done when:**
 - [ ] A pull request shows four green checks; a lint error turns one red.
 - [ ] GitHub refuses a merge while a check is red.
@@ -58,6 +58,7 @@
 `M` · Jack-led · after FND-4 · branch `feat/fnd-6-account`
 **Learn:** why the user model must be ours before the first migration; what a database extension is.
 **Build:** `accounts.Account` (02): UUIDv7 id, email unique whatever the letter case, language, `is_admin` as the door to the Django admin, no username, a manager; the admin; the extensions `postgis`, `pg_trgm`, `fuzzystrmatch`; `make migrate`; base models and the clock in `core`.
+**Watch out:** cookies ignore the port, so MPC on the same laptop shares them. Give the login and CSRF cookies names of their own, or one site logs the other out.
 **Done when:**
 - [ ] On an empty database `make migrate` works, and `createsuperuser` asks for an email.
 - [ ] `Neema@x.com` and `neema@x.com` are the same person.
@@ -67,7 +68,7 @@
 `M` · Claude-led · after FND-5, FND-6 · branch `build/fnd-7-images`
 **Learn:** multi-stage images; why containers don't run as root; what a job queue does.
 **Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI.
-**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls. Start Next.js with `HOSTNAME=0.0.0.0`: with `127.0.0.1` the Swahili pages redirect to themselves forever. Copy `.next/static` into the standalone folder, or pages answer without styles and scripts; the smoke test fetches one CSS file.
+**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image needs `gdal-bin`. It also sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls. Start Next.js with `HOSTNAME=0.0.0.0`: with `127.0.0.1` the Swahili pages redirect to themselves forever. Copy `.next/static` into the standalone folder, or pages answer without styles and scripts; the smoke test fetches one CSS file.
 **Done when:**
 - [ ] One command starts the production setup on the laptop, and the smoke test passes.
 - [ ] No container runs as root, and only Caddy has open ports.

@@ -1,0 +1,97 @@
+# compose.dev.yml: the programs the site needs around it on a laptop, each in its own container.
+# Django and Next.js are not here: they run on the laptop itself, so a changed file shows at once.
+#
+# It works without a .env. The ports are unusual on purpose: another project may hold the usual ones.
+# To move one, see .env.example.
+#
+# Start: make dev, or make services for the database and Redis alone
+# Stop: make down (the data stays)
+# Delete the data too: docker compose -f compose.dev.yml down -v
+
+# A fixed name keeps these containers and their data apart from every other project's.
+name: shop-finder-dev
+
+services:
+  postgres:
+    # The same PostgreSQL and PostGIS as the server will run (docs/03-architecture.md).
+    image: postgis/postgis:18-3.7-alpine
+    user: postgres
+    environment:
+      # Read once, when the data is empty. Not secrets: the port below opens to this laptop only.
+      POSTGRES_DB: shops
+      POSTGRES_USER: shops
+      POSTGRES_PASSWORD: only-for-a-laptop
+    ports:
+      # 127.0.0.1: other computers on the same network can't reach it.
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
+    volumes:
+      # From version 18 the data sits one folder higher than the old .../data path.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # -h: ask over the network, as Django does. On the very first start a temporary setup server
+      # answers on the local socket, before the real one is ready.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "shops", "-d", "shops"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    mem_limit: 512m
+
+  redis:
+    image: redis:8.12.2-alpine
+    user: redis
+    # Nothing is saved to disk: Redis holds only what may vanish (ADR-0010). A laptop that behaves
+    # this way shows early when something was wrongly kept here.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    # Without this line, each new container leaves an empty volume behind.
+    tmpfs: /data
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    mem_limit: 128m
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    user: nobody
+    environment:
+      # `nobody` may not write to the image's own folders. Nothing here has to last.
+      XDG_DATA_HOME: /tmp/data
+      XDG_CONFIG_HOME: /tmp/config
+    volumes:
+      - ./deploy/Caddyfile.dev:/etc/caddy/Caddyfile:ro
+    extra_hosts:
+      # The laptop, where Django and Next.js run. Docker Desktop knows this name; Docker on Linux needs the line.
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8090}:8080"
+    healthcheck:
+      # Only whether the door is open: Django and Next.js start after it.
+      test: ["CMD", "nc", "-z", "127.0.0.1", "8080"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    mem_limit: 128m
+
+  # Catches every email Django sends on a laptop and shows it in the browser. It passes nothing on.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    user: nobody
+    environment:
+      # The emails go when the container goes.
+      MP_DATABASE: /tmp/mailpit.db
+      MP_DISABLE_VERSION_CHECK: "true"
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+      - "127.0.0.1:${SMTP_PORT:-1025}:1025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    mem_limit: 128m
+
+volumes:
+  pgdata:
