@@ -23,16 +23,17 @@ def test_health_returns_ok(client: Client) -> None:
 @pytest.mark.parametrize(
     ("down", "answer"),
     [
-        ("database", {"status": "down", "database": "down", "redis": "ok"}),
-        ("redis", {"status": "down", "database": "ok", "redis": "down"}),
+        (["database"], {"status": "down", "database": "down", "redis": "ok"}),
+        (["redis"], {"status": "down", "database": "ok", "redis": "down"}),
+        (["database", "redis"], {"status": "down", "database": "down", "redis": "down"}),
     ],
 )
 def test_health_names_a_part_that_is_down(
-    client: Client, monkeypatch: pytest.MonkeyPatch, settings: Settings, down: str, answer: dict[str, str]
+    client: Client, monkeypatch: pytest.MonkeyPatch, settings: Settings, down: list[str], answer: dict[str, str]
 ) -> None:
-    if down == "database":
+    if "database" in down:
         monkeypatch.setattr("apps.core.health.connection", ConnectionHandler(STOPPED_DATABASE)["default"])
-    else:
+    if "redis" in down:
         settings.CACHES = STOPPED_REDIS
     response = client.get("/api/v1/health/")
     assert response.status_code == 503
