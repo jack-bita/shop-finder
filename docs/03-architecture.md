@@ -17,7 +17,7 @@ flowchart LR
     worker -->|email| provider["Email provider"]
 ```
 
-One address, one server, one Compose file. Each part is its own container, so the database, the jobs or the website can move to a bigger server later without a rewrite.
+One address, one server, one Compose file on it. Each part is its own container, so the database, the jobs or the website can move to a bigger server later without a rewrite.
 
 | Part | Version | Its job |
 |---|---|---|
@@ -36,6 +36,7 @@ Python 3.14, Node 24, uv and pnpm. Exact versions are pinned in the lock files w
 backend/     config/ (settings per environment), apps/ (one per area), tests/
 frontend/    src/app/ (pages), src/components/, src/lib/, src/api/ (generated types), messages/, e2e/
 deploy/      Caddyfiles, compose files for the server
+compose.dev.yml   the containers around Django and Next.js on a laptop
 shared/      brand.json (the name), openapi.json (generated), error-codes.json
 data/demo/   the invented shops, products and prices, as CSV
 docs/        this folder

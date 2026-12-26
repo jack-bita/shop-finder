@@ -20,6 +20,7 @@ dev: ## start everything at http://localhost:8090
 	$(MAKE) --no-print-directory -j2 dev-backend dev-frontend
 
 # 0.0.0.0 in both: Caddy comes from its container, over Docker's network, not from this laptop's own address.
+# So on plain Ubuntu, others on the same Wi-Fi can open these two ports: work on a network you trust.
 dev-backend:
 	$(UV_RUN) python manage.py runserver 0.0.0.0:8001
 
