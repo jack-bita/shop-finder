@@ -6,9 +6,6 @@ Each environment says where they are. What must be the same everywhere is writte
 import os
 from typing import Any
 
-from redis.backoff import NoBackoff
-from redis.retry import Retry
-
 # A page must fail quickly, not hang, when one of the two can't be reached.
 SECONDS_TO_CONNECT = 2
 
@@ -38,9 +35,6 @@ def redis_cache(url: str) -> dict[str, dict[str, Any]]:
             "OPTIONS": {
                 "socket_connect_timeout": SECONDS_TO_CONNECT,
                 "socket_timeout": SECONDS_TO_CONNECT,
-                # One more try at once heals a connection that Redis closed. The library's own habit is to
-                # wait and try again for four seconds, and a visitor would wait with it.
-                "retry": Retry(NoBackoff(), 1),
             },
         }
     }
