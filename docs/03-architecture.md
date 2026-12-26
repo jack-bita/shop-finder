@@ -75,6 +75,7 @@ The answer also holds the other brands and sizes nearby (R22), and, when nothing
 
 | Route | For |
 |---|---|
+| `GET /api/v1/health/` | Whether the database and Redis answer. 503 and the part's name when one doesn't |
 | `GET /api/v1/areas/`, `/categories/` | The pickers |
 | `GET /api/v1/search/?q=` | Products and shops, as two groups; the corrected word, if any |
 | `POST /api/v1/offers/` | Nearby offers. A POST because the body may hold a position (ADR-0013); it changes nothing |
