@@ -6,8 +6,8 @@
 #
 # cooldown: a new version waits 7 days. A hacked release is usually found and removed within days.
 # A fix for a known security hole doesn't wait. In the frontend pnpm still refuses it for those 7 days
-# (minimumReleaseAge in frontend/pnpm-workspace.yaml), so its check stays red until then, or until the
-# package is named in minimumReleaseAgeExclude there.
+# (minimumReleaseAge in frontend/pnpm-workspace.yaml): run its red check again after that, or name the
+# package in minimumReleaseAgeExclude there.
 #
 # prefix and include give the titles our commit shape, which the pr-title check asks for: build(deps): …
 #
