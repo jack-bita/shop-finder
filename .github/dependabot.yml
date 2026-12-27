@@ -1,0 +1,94 @@
+# dependabot.yml: once a week, GitHub's robot looks for new versions of what we use and opens pull requests.
+# They pass the same checks as ours, and nothing merges by itself.
+#
+# Small updates of one area come together in one pull request. A big jump (5.x to 6.0) often breaks
+# something, so each comes alone and never holds the small ones back.
+#
+# cooldown: a new version waits 7 days. A hacked release is usually found and removed within days.
+# A fix for a known security hole doesn't wait. In the frontend pnpm still refuses it for those 7 days
+# (minimumReleaseAge in frontend/pnpm-workspace.yaml), so its check stays red until then, or until the
+# package is named in minimumReleaseAgeExclude there.
+#
+# prefix and include give the titles our commit shape, which the pr-title check asks for: build(deps): …
+#
+# The four parts repeat themselves on purpose: Dependabot can't read YAML's shortcuts (& and *).
+
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Africa/Dar_es_Salaam
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      backend:
+        update-types: [minor, patch]
+
+  # npm is also Dependabot's word for pnpm.
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Africa/Dar_es_Salaam
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      frontend:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint, which reads our code for ESLint, works only below 6.1. Remove this when it allows more.
+      - dependency-name: typescript
+        versions: [">=6.1"]
+      # The types describe the Node.js we run: they move together with frontend/.nvmrc.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  # The images in compose.dev.yml.
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Africa/Dar_es_Salaam
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      containers:
+        update-types: [minor, patch]
+    ignore:
+      # The first number is PostgreSQL's. A new one can't read the old data: moving is a task of its own.
+      - dependency-name: postgis/postgis
+        update-types: ["version-update:semver-major"]
+
+  # The actions in .github/workflows: Dependabot moves the commit and the version in the comment together.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Africa/Dar_es_Salaam
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        update-types: [minor, patch]

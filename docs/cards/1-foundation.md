@@ -67,7 +67,7 @@
 ### FND-7 · Production images
 `M` · Claude-led · after FND-5, FND-6 · branch `build/fnd-7-images`
 **Learn:** multi-stage images; why containers don't run as root; what a job queue does.
-**Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI.
+**Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI; the Dockerfiles and `deploy/compose.yml` added to `.github/dependabot.yml`.
 **Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image needs `gdal-bin`. It also sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls. Start Next.js with `HOSTNAME=0.0.0.0`: with `127.0.0.1` the Swahili pages redirect to themselves forever. Copy `.next/static` into the standalone folder, or pages answer without styles and scripts; the smoke test fetches one CSS file.
 **Done when:**
 - [ ] One command starts the production setup on the laptop, and the smoke test passes.
