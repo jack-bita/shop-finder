@@ -51,8 +51,8 @@
 **Build:** `backend` (`make` starts PostGIS and Redis from `compose.dev.yml`, so CI tests on the laptop's versions) and `frontend` jobs that call the Makefile; both added to the ruleset; Dependabot weekly, grouped, with a 7-day wait.
 **Watch out:** the backend job installs `gdal-bin`, or Django can't start. Change the ruleset file and apply it in the same task, or a merge waits for a check that never comes.
 **Done when:**
-- [ ] A pull request shows four green checks; a lint error turns one red.
-- [ ] GitHub refuses a merge while a check is red.
+- [x] A pull request shows four green checks; a lint error turns one red.
+- [x] GitHub refuses a merge while a check is red.
 
 ### FND-6 · Our own account, and the first migration
 `M` · Jack-led · after FND-4 · branch `feat/fnd-6-account`
@@ -67,7 +67,7 @@
 ### FND-7 · Production images
 `M` · Claude-led · after FND-5, FND-6 · branch `build/fnd-7-images`
 **Learn:** multi-stage images; why containers don't run as root; what a job queue does.
-**Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI.
+**Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI; the Dockerfiles and `deploy/compose.yml` added to `.github/dependabot.yml`.
 **Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image needs `gdal-bin`. It also sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls. Start Next.js with `HOSTNAME=0.0.0.0`: with `127.0.0.1` the Swahili pages redirect to themselves forever. Copy `.next/static` into the standalone folder, or pages answer without styles and scripts; the smoke test fetches one CSS file.
 **Done when:**
 - [ ] One command starts the production setup on the laptop, and the smoke test passes.

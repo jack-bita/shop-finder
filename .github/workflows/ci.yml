@@ -1,7 +1,10 @@
 # ci.yml: the checks every pull request must pass before it can merge into main.
 # The list of checks lives in the Makefile, not here: each job prepares a clean machine and calls the
-# target a laptop runs, so the two can't drift apart. FND-5 adds the `backend` and `frontend` jobs.
-# A job's name is its check's name, and .github/rulesets/main.json requires it: change both together.
+# target a laptop runs, so the two can't drift apart. The jobs run side by side, each on its own machine.
+# A job's name is its check's name, and .github/rulesets/main.json requires it: change both together,
+# then apply that file to GitHub, once the new check has run on the pull request:
+#   gh api -X PUT repos/{owner}/{repo}/rulesets/30431041 --input .github/rulesets/main.json
+# scripts/test_required_checks.py compares the two files.
 
 name: CI
 
@@ -30,3 +33,42 @@ jobs:
           persist-credentials: false
       - name: Check the guard, the plan and the docs
         run: make check-tools
+
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Django's part for maps and distances loads this library when it starts (ADR-0005).
+      - name: Install GDAL
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends gdal-bin
+      # uv brings the Python of backend/.python-version. It keeps downloaded packages between runs by
+      # itself, until uv.lock or pyproject.toml changes. Dependabot doesn't see `version`: raise it by hand.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.33"
+      # `make` starts PostgreSQL and Redis from compose.dev.yml, so the tests here use the laptop's versions.
+      # -j4 -O: the parts run side by side, and each prints its output in one piece.
+      - name: Check the backend
+        run: make -j4 -O check-backend
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The version of pnpm is the one in package.json. The downloaded packages are kept between runs.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: frontend/package.json
+          cache: true
+          cache_dependency_path: frontend/pnpm-lock.yaml
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+      - name: Check the frontend
+        run: make -j4 -O check-frontend

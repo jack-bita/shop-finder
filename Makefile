@@ -35,7 +35,7 @@ services: ## start only the database and Redis
 down: ## stop the containers; the data stays
 	$(COMPOSE) down
 
-# CI runs only check-tools until FND-5 adds the backend and frontend jobs.
+# CI runs these three parts too, each as a job of its own (.github/workflows/ci.yml).
 # The parts don't depend on each other: `make -j4 -O check` runs them side by side and keeps their output apart.
 check: check-tools check-backend check-frontend ## run every check; it must pass before any PR
 

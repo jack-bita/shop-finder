@@ -19,7 +19,11 @@ class TitleTest(unittest.TestCase):
     def test_conventional_titles_pass(self) -> None:
         for title in (
             "feat(search): a misspelled word finds its product",
-            "build(deps): bump django from 6.1.4 to 6.1.5",  # Dependabot's shape
+            # Dependabot's shapes (.github/dependabot.yml): one package, a group, a tool only we use, an action.
+            "build(deps): bump django from 6.1.4 to 6.1.5",
+            "build(deps): bump the backend group in /backend with 3 updates",
+            "build(deps-dev): bump vitest from 5.1.2 to 6.0.0 in /frontend",
+            "ci(deps): bump the actions group with 2 updates",
         ):
             self.assertEqual(cpt.problems(title), [], title)
 
