@@ -51,8 +51,8 @@
 **Build:** `backend` (`make` starts PostGIS and Redis from `compose.dev.yml`, so CI tests on the laptop's versions) and `frontend` jobs that call the Makefile; both added to the ruleset; Dependabot weekly, grouped, with a 7-day wait.
 **Watch out:** the backend job installs `gdal-bin`, or Django can't start. Change the ruleset file and apply it in the same task, or a merge waits for a check that never comes.
 **Done when:**
-- [ ] A pull request shows four green checks; a lint error turns one red.
-- [ ] GitHub refuses a merge while a check is red.
+- [x] A pull request shows four green checks; a lint error turns one red.
+- [x] GitHub refuses a merge while a check is red.
 
 ### FND-6 · Our own account, and the first migration
 `M` · Jack-led · after FND-4 · branch `feat/fnd-6-account`
