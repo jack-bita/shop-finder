@@ -80,3 +80,9 @@ def test_a_laptop_sends_every_email_to_mailpit(monkeypatch: pytest.MonkeyPatch) 
 
 def test_prod_has_no_mailer_until_one_is_chosen(monkeypatch: pytest.MonkeyPatch) -> None:
     assert load_prod(monkeypatch).MAILERS == {}
+
+
+def test_prod_sends_the_login_cookie_only_over_https(monkeypatch: pytest.MonkeyPatch) -> None:
+    prod = load_prod(monkeypatch)
+    assert prod.SESSION_COOKIE_SECURE is True
+    assert prod.CSRF_COOKIE_SECURE is True

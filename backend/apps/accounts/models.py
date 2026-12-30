@@ -47,6 +47,18 @@ class Account(BaseModel, AbstractBaseUser):
 
     USERNAME_FIELD = "email"
 
+    # Django's admin asks these three. We have no groups or single permissions: an admin may do everything there.
+
+    @property
+    def is_staff(self) -> bool:
+        return self.is_admin
+
+    def has_perm(self, perm: str, obj: models.Model | None = None) -> bool:
+        return self.is_admin
+
+    def has_module_perms(self, app_label: str) -> bool:
+        return self.is_admin
+
     class Meta:
         constraints = [
             # With `unique` above: one person, one account, whatever the letter case. Two sign-ups in the same

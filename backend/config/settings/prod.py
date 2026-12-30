@@ -7,6 +7,10 @@ from config.stores import postgres, redis_cache
 SECRET_KEY = required("DJANGO_SECRET_KEY")
 ALLOWED_HOSTS = required_list("DJANGO_ALLOWED_HOSTS")
 
+# The browser sends the login only over HTTPS, so nobody on the same Wi-Fi can read it on the way.
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
 DATABASES = postgres(
     host=required("DB_HOST"),
     port=required("DB_PORT"),

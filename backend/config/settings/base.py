@@ -17,9 +17,13 @@ BRAND_FILE = BASE_DIR.parent / "shared" / "brand.json"
 DEBUG = False
 
 INSTALLED_APPS = [
-    # Django's login: passwords and sessions. Its own user table is never made (AUTH_USER_MODEL below).
+    # Django's login and its admin. Django's own user table is never made (AUTH_USER_MODEL below).
+    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
     "rest_framework",
     # Ours, from the lowest layer to the highest (ADR-0002).
     "apps.core",
@@ -52,9 +56,35 @@ AUTH_PASSWORD_VALIDATORS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+# Cookies ignore the port, so two projects on localhost share them. With Django's usual names, logging in to
+# one would log the other out.
+SESSION_COOKIE_NAME = "shop_finder_session"
+CSRF_COOKIE_NAME = "shop_finder_csrf"
+
+# Only the admin has pages here. The site's own pages are in frontend/.
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+# The admin's styles and scripts. Caddy sends this address to Django (deploy/Caddyfile.dev).
+STATIC_URL = "/static/"
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
