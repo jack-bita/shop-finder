@@ -60,7 +60,7 @@ select = [
 
 [tool.mypy]
 strict = true
-files = ["manage.py", "config", "apps", "tests"]
+files = ["manage.py", "conftest.py", "config", "apps", "tests"]
 plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
 
 [tool.django-stubs]
