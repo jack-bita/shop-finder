@@ -16,20 +16,20 @@ PASSWORD = "maize-rain-hoe-47"
 
 
 def test_email_is_unique_whatever_the_case() -> None:
-    Account.objects.create_user("Neema@x.com", PASSWORD)
+    Account.objects.create_user("Neema@example.com", PASSWORD)
     with pytest.raises(IntegrityError, match="email"):
-        Account.objects.create_user("neema@x.com", PASSWORD)
+        Account.objects.create_user("neema@example.com", PASSWORD)
 
 
 def test_the_database_refuses_a_capital_letter() -> None:
     # Past the manager, as a script or a forgetful view would: the last guard is the table itself.
     with pytest.raises(IntegrityError, match="account_email_is_lowercase"):
-        Account(email="Neema@x.com").save()
+        Account(email="Neema@example.com").save()
 
 
 def test_the_database_refuses_an_unknown_language() -> None:
     with pytest.raises(IntegrityError, match="account_language_is_known"):
-        Account.objects.create_user("neema@x.com", PASSWORD, language="xx")
+        Account.objects.create_user("neema@example.com", PASSWORD, language="xx")
 
 
 def test_an_account_needs_an_email() -> None:
@@ -38,21 +38,21 @@ def test_an_account_needs_an_email() -> None:
 
 
 def test_login_works_whatever_the_case() -> None:
-    account = Account.objects.create_user("Neema@x.com", PASSWORD)
-    assert authenticate(username="NEEMA@X.COM", password=PASSWORD) == account
-    assert authenticate(username="NEEMA@X.COM", password="not-the-password") is None
+    account = Account.objects.create_user("Neema@example.com", PASSWORD)
+    assert authenticate(username="NEEMA@EXAMPLE.COM", password=PASSWORD) == account
+    assert authenticate(username="NEEMA@EXAMPLE.COM", password="not-the-password") is None
 
 
 def test_ids_are_uuid7() -> None:
-    first = Account.objects.create_user("neema@x.com", PASSWORD)
-    second = Account.objects.create_user("juma@x.com", PASSWORD)
+    first = Account.objects.create_user("neema@example.com", PASSWORD)
+    second = Account.objects.create_user("juma@example.com", PASSWORD)
     assert (first.id.version, second.id.version) == (7, 7)
     # Why 7: it starts with the time, so new rows land at the end of the index.
     assert first.id < second.id
 
 
 def test_a_new_account_reads_swahili_and_is_no_admin() -> None:
-    account = Account.objects.create_user("neema@x.com", PASSWORD)
+    account = Account.objects.create_user("neema@example.com", PASSWORD)
     assert account.language == "sw"
     assert account.is_admin is False
 
@@ -66,7 +66,7 @@ class Keyboard(io.StringIO):
 
 def test_createsuperuser_asks_for_an_email(monkeypatch: pytest.MonkeyPatch) -> None:
     asked: list[str] = []
-    answers = iter(["Neema@X.com", "NEEMA@x.com"])
+    answers = iter(["Neema@Example.com", "NEEMA@example.com"])
 
     def answer(question: str = "") -> str:
         asked.append(question)
@@ -81,7 +81,7 @@ def test_createsuperuser_asks_for_an_email(monkeypatch: pytest.MonkeyPatch) -> N
 
     call_command("createsuperuser", stdin=Keyboard(), stdout=io.StringIO())
     assert asked == ["Email: "]
-    assert Account.objects.get().email == "neema@x.com"
+    assert Account.objects.get().email == "neema@example.com"
     assert Account.objects.get().is_admin is True
 
     # The same person in capitals is told so, before any password is asked.

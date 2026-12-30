@@ -9,7 +9,7 @@ from apps.accounts.models import Account
 
 @pytest.mark.django_db
 def test_a_password_is_kept_with_argon2() -> None:
-    account = Account.objects.create_user("neema@x.com", "maize-rain-hoe-47")
+    account = Account.objects.create_user("neema@example.com", "maize-rain-hoe-47")
     assert account.password.startswith("argon2$argon2id$")
     assert "maize" not in account.password
 
@@ -25,9 +25,9 @@ def test_a_password_is_kept_with_argon2() -> None:
 )
 def test_an_easy_password_is_refused(password: str, reason: str) -> None:
     with pytest.raises(ValidationError) as refused:
-        validate_password(password, Account(email="neema.usariver@x.com"))
+        validate_password(password, Account(email="neema.usariver@example.com"))
     assert reason in [error.code for error in refused.value.error_list]
 
 
 def test_a_good_password_is_accepted() -> None:
-    validate_password("maize-rain-hoe-47", Account(email="neema.usariver@x.com"))
+    validate_password("maize-rain-hoe-47", Account(email="neema.usariver@example.com"))

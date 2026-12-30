@@ -13,12 +13,12 @@ PASSWORD = "maize-rain-hoe-47"
 
 @pytest.fixture
 def owner() -> Account:
-    return Account.objects.create_user("juma@x.com", PASSWORD)
+    return Account.objects.create_user("juma@example.com", PASSWORD)
 
 
 @pytest.fixture
 def admin() -> Account:
-    return Account.objects.create_superuser("admin@x.com", PASSWORD)
+    return Account.objects.create_superuser("admin@example.com", PASSWORD)
 
 
 def test_only_an_admin_enters_the_admin(client: Client, owner: Account, admin: Account) -> None:
@@ -30,6 +30,9 @@ def test_only_an_admin_enters_the_admin(client: Client, owner: Account, admin: A
     client.force_login(owner)
     assert client.get("/admin/").status_code == 302
     client.logout()
+    # Behind the door too: Django asks these for each page.
+    assert not owner.has_perm("accounts.view_account")
+    assert not owner.has_module_perms("accounts")
 
     client.post("/admin/login/", {"username": admin.email.upper(), "password": PASSWORD})
     assert client.get("/admin/").status_code == 200
@@ -47,10 +50,10 @@ def test_the_admin_never_shows_a_password(client: Client, owner: Account, admin:
 def test_the_admin_only_looks_at_accounts(client: Client, owner: Account, admin: Account) -> None:
     client.force_login(admin)
     for change in ("add", f"{owner.id}/change", f"{owner.id}/delete"):
-        answer = client.post(f"/admin/accounts/account/{change}/", {"email": "other@x.com", "is_admin": "on"})
+        answer = client.post(f"/admin/accounts/account/{change}/", {"email": "other@example.com", "is_admin": "on"})
         assert answer.status_code == 403
     owner.refresh_from_db()
-    assert (owner.email, owner.is_admin) == ("juma@x.com", False)
+    assert (owner.email, owner.is_admin) == ("juma@example.com", False)
 
 
 def test_the_admin_shows_the_name_of_the_site_and_no_groups(client: Client, admin: Account) -> None:
