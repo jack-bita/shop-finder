@@ -41,7 +41,7 @@ Open these when a task needs them; don't read them all up front.
 
 ## Commands
 
-Working now: `make check` (everything CI runs; it must pass before any PR) · `make dev` (everything at `localhost:8090`) · `make services` (only the database and Redis) · `make migrate` (the database's tables, up to date) · `make down` · `make test` · `make fmt` · `make hooks` (once per clone: the check on each commit message).
+Working now: `make check` (everything CI runs; it must pass before any PR) · `make dev` (everything at `localhost:8090`) · `make services` (only the database and Redis) · `make migrate` (the database's tables, up to date) · `make admin` (an account for `/admin/`) · `make down` · `make test` · `make fmt` · `make hooks` (once per clone: the check on each commit message).
 `make seed` arrives with its card (CAT-4). `make` alone lists what exists today.
 
 ## Git
