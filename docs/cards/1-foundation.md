@@ -55,13 +55,13 @@
 - [x] GitHub refuses a merge while a check is red.
 
 ### FND-6 · Our own account, and the first migration
-`M` · Jack-led · after FND-4 · branch `feat/fnd-6-account`
+`M` · Claude-led · after FND-4 · branch `feat/fnd-6-account`
 **Learn:** why the user model must be ours before the first migration; what a database extension is.
 **Build:** `accounts.Account` (02): UUIDv7 id, email unique whatever the letter case, language, `is_admin` as the door to the Django admin, no username, a manager; the admin; the extensions `postgis`, `pg_trgm`, `fuzzystrmatch`; `make migrate`; base models and the clock in `core`.
 **Watch out:** cookies ignore the port, so MPC on the same laptop shares them. Give the login and CSRF cookies names of their own, or one site logs the other out.
 **Done when:**
-- [ ] On an empty database `make migrate` works, and `createsuperuser` asks for an email.
-- [ ] `Neema@x.com` and `neema@x.com` are the same person.
+- [x] On an empty database `make migrate` works, and `createsuperuser` asks for an email.
+- [x] `Neema@x.com` and `neema@x.com` are the same person.
 **Tests:** `test_email_is_unique_whatever_the_case` · `test_ids_are_uuid7` · `test_today_is_the_day_in_tanzania`
 
 ### FND-7 · Production images
