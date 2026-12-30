@@ -16,9 +16,10 @@ BRAND_FILE = BASE_DIR.parent / "shared" / "brand.json"
 # Off unless an environment turns it on: a debug page shows our settings and code to a stranger.
 DEBUG = False
 
-# ADR-0012: Django's own login app stays out until FND-6 brings our account model, so nobody can create
-# Django's user table by accident.
 INSTALLED_APPS = [
+    # Django's login: passwords and sessions. Its own user table is never made (AUTH_USER_MODEL below).
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
     "rest_framework",
     # Ours, from the lowest layer to the highest (ADR-0002).
     "apps.core",
@@ -32,6 +33,9 @@ INSTALLED_APPS = [
     "apps.trials",
     "apps.demo",
 ]
+
+# ADR-0012: named before the first migration, because Django can't change it afterwards.
+AUTH_USER_MODEL = "accounts.Account"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
