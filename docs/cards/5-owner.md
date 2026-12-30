@@ -7,7 +7,7 @@
 `M` · Claude-led · after CAT-6 · needs A5 · branch `feat/own-1-login`
 **Learn:** session cookies and CSRF; why "wrong email" is never said.
 **Build:** allauth signup, email confirmation, login, logout, reset; the owner's area of the site; the owner API base that finds the shop through the membership.
-**Watch out:** the laptop needs no email provider; the live site does. If A5 is still open, finish the card and keep signup switched off online.
+**Watch out:** the laptop needs no email provider; the live site does. If A5 is still open, finish the card and keep signup switched off online. The Django admin has a login page of its own with no limit on guesses: put it behind allauth's, and make no admin on the live server before that.
 **Done when:**
 - [ ] All of it works on the laptop with Mailpit.
 - [ ] Another shop's id answers "not found".

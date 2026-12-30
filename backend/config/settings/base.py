@@ -89,7 +89,7 @@ STATIC_URL = "/static/"
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Times are kept in UTC. "Today" and "open now" use Tanzania's time, through the clock in core (FND-6).
+# Times are kept in UTC. "Today" and "open now" use Tanzania's time, through apps/core/clock.py.
 USE_TZ = True
 TIME_ZONE = "UTC"
 
@@ -101,7 +101,7 @@ REST_FRAMEWORK = {
     # Closed by default: a route is public only when it says so, so a forgotten line hides data
     # instead of leaking it (R5, R6).
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    # Nobody can log in before our account model exists (FND-6), so DRF must not look for Django's own.
+    # The API has no login yet: it comes with the owner's routes (OWN-1). Until then DRF looks for nobody.
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "UNAUTHENTICATED_USER": None,
     # JSON in, JSON out. DRF's web pages for trying the API need the login app and templates.
