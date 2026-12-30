@@ -2,7 +2,7 @@
 # It starts small on purpose: each card adds its own part, so a listed command always works.
 # Recipe lines start with a real tab.
 
-.PHONY: help dev dev-backend dev-frontend services down \
+.PHONY: help dev dev-backend dev-frontend services migrate admin down \
 	check check-tools check-backend lint-backend types-backend layers-backend test-backend \
 	check-frontend install-frontend lint-frontend format-frontend types-frontend test-frontend build-frontend \
 	test fmt hooks
@@ -30,6 +30,12 @@ dev-frontend: install-frontend
 
 services: ## start only the database and Redis
 	$(COMPOSE) up -d --wait postgres redis
+
+migrate: services ## bring the database's tables up to date
+	$(UV_RUN) python manage.py migrate
+
+admin: services ## make an account that may open /admin/
+	$(UV_RUN) python manage.py createsuperuser
 
 # Never `down -v` here: that deletes the database too.
 down: ## stop the containers; the data stays

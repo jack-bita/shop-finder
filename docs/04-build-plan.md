@@ -52,7 +52,7 @@ Only Jack can answer these. Claude fills in the answer here when Jack gives it; 
 ```
 
 - `S` is 1–2 hours, `M` is 2–4. Anything bigger is split first.
-- **Jack-led** marks the ideas an interviewer asks about: the account, sizes, price history, open hours, search, distance, emails sent once.
+- **Jack-led** marks the ideas an interviewer asks about: sizes, price history, open hours, search, distance, emails sent once.
 - One card = one branch = one pull request = one conversation.
 - The ticks below are the only status board. A card is ticked in its own pull request, with its hours: `- [x] CAT-1 · Areas and shops — 3 h`.
 
@@ -65,7 +65,7 @@ Only Jack can answer these. Claude fills in the answer here when Jack gives it; 
 - [x] FND-3 · Frontend skeleton — 1 h
 - [x] FND-4 · Local stack like production — 1.5 h
 - [x] FND-5 · CI runs every check — 1 h
-- [ ] FND-6 · Our own account, and the first migration
+- [x] FND-6 · Our own account, and the first migration — 1 h
 - [ ] FND-7 · Production images
 - [ ] FND-8 · The site is online
 

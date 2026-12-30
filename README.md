@@ -29,6 +29,7 @@ Then:
 ```sh
 git clone https://github.com/jack-bita/shop-finder.git
 cd shop-finder
+make migrate
 make dev
 ```
 
@@ -38,6 +39,7 @@ The first start downloads everything and takes a few minutes. When Next.js says 
 |---|---|
 | http://localhost:8090 | The site, in Swahili. English is at `/en` |
 | http://localhost:8090/api/v1/health/ | Whether the API, the database and Redis work |
+| http://localhost:8090/admin/ | The admin. `make admin`, in a second terminal, makes your account; an invented email is fine |
 | http://localhost:8025 | Every email the site sends: on a laptop, none leaves it |
 
 Ctrl+C stops Django and Next.js. `make down` stops the containers and keeps the data. `make check` runs every check, and `make` alone lists the commands. If a port is already taken, [.env.example](.env.example) says how to move it.

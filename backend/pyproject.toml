@@ -7,6 +7,7 @@ version = "0.0.0"
 description = "The rules, the data and the API of the site"
 requires-python = "==3.14.*"
 dependencies = [
+    "argon2-cffi>=25.1.0,<26",
     "django>=6.1.4,<6.2",
     "djangorestframework>=3.18.3,<3.19",
     "psycopg[binary]>=3.3.11,<3.4",
@@ -60,7 +61,7 @@ select = [
 
 [tool.mypy]
 strict = true
-files = ["manage.py", "config", "apps", "tests"]
+files = ["manage.py", "conftest.py", "config", "apps", "tests"]
 plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
 
 [tool.django-stubs]
