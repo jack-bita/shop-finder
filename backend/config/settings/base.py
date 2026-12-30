@@ -37,6 +37,19 @@ INSTALLED_APPS = [
 # ADR-0012: named before the first migration, because Django can't change it afterwards.
 AUTH_USER_MODEL = "accounts.Account"
 
+# Slow and hungry for memory on purpose, so stolen passwords are hard to guess. The only one in the list:
+# no password was ever kept another way.
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.Argon2PasswordHasher"]
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": f"django.contrib.auth.password_validation.{name}"}
+    for name in (
+        "UserAttributeSimilarityValidator",  # too close to the person's own email
+        "MinimumLengthValidator",  # 8 characters
+        "CommonPasswordValidator",
+        "NumericPasswordValidator",
+    )
+]
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
