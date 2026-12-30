@@ -104,7 +104,7 @@ REST_FRAMEWORK = {
     # The API has no login yet: it comes with the owner's routes (OWN-1). Until then DRF looks for nobody.
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "UNAUTHENTICATED_USER": None,
-    # JSON in, JSON out. DRF's web pages for trying the API need the login app and templates.
+    # JSON in, JSON out. DRF's web pages for trying the API would be one more thing open to strangers.
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
 }

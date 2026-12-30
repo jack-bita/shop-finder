@@ -68,7 +68,7 @@
 `M` · Claude-led · after FND-5, FND-6 · branch `build/fnd-7-images`
 **Learn:** multi-stage images; why containers don't run as root; what a job queue does.
 **Build:** Images for backend and frontend; `deploy/compose.yml` with all seven containers, memory limits and health checks; Celery worker and beat with one nightly test job; a script that starts it all on a laptop and calls the site; an `image` job in CI; the Dockerfiles and `deploy/compose.yml` added to `.github/dependabot.yml`.
-**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image needs `gdal-bin`. It also sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls. Start Next.js with `HOSTNAME=0.0.0.0`: with `127.0.0.1` the Swahili pages redirect to themselves forever. Copy `.next/static` into the standalone folder, or pages answer without styles and scripts; the smoke test fetches one CSS file. The admin needs its own styles too: collect Django's static files and serve them at `/static`. Tell Django that Caddy receives the HTTPS (`SECURE_PROXY_SSL_HEADER`), or the admin refuses every login. One login takes 100 MB of memory for a moment (Argon2): leave room for it in the backend's limit.
+**Watch out:** both images need `shared/brand.json`, which sits outside `backend/` and `frontend/`: build them from the top of the repo. The backend image needs `gdal-bin`. It also sets `DJANGO_SETTINGS_MODULE=config.settings.prod`, because `manage.py` falls back to the laptop's settings. `DJANGO_ALLOWED_HOSTS` must include the host the health check calls. Start Next.js with `HOSTNAME=0.0.0.0`: with `127.0.0.1` the Swahili pages redirect to themselves forever. Copy `.next/static` into the standalone folder, or pages answer without styles and scripts; the smoke test fetches one CSS file. The admin needs its own styles too: collect Django's static files and serve them at `/static`. Tell Django that Caddy receives the HTTPS (`SECURE_PROXY_SSL_HEADER`), or the admin refuses every login. One login takes 100 MB of memory for a moment (Argon2): leave room for it in the backend's limit. Old sessions stay in the database for ever: let the nightly job run `clearsessions`.
 **Done when:**
 - [ ] One command starts the production setup on the laptop, and the smoke test passes.
 - [ ] No container runs as root, and only Caddy has open ports.
@@ -80,7 +80,7 @@
 `M` · Claude-led · after FND-7 · needs A1, A2 · branch `ci/fnd-8-first-deploy`
 **Learn:** DNS, HTTPS certificates, and deploys you can take back.
 **Build:** the server set up by a short script; a deploy workflow: merge to `main` → images → server pulls → migrate → start → smoke test → go back if it fails; `docs/runbooks/deploy.md`; security headers from Caddy; access logs without query strings, headers or full IPs.
-**Watch out:** the server costs money: Jack rents it. Claude never types a server password or key into the chat or a file in the repo.
+**Watch out:** the server costs money: Jack rents it. Claude never types a server password or key into the chat or a file in the repo. The admin's login has no limit on guesses before OWN-1: until then Caddy refuses `/admin`, and nobody makes an admin on the server.
 **Done when:**
 - [ ] The address opens over HTTPS on a phone, in Swahili.
 - [ ] A merge updates it with no manual step; a broken build leaves the old one running.

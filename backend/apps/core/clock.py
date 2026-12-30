@@ -1,6 +1,6 @@
 """The one place that says what time it is, and which day it is in Tanzania.
 
-Call it through the module, `clock.today()`, so a test that stops the time (`set_clock`) stops it everywhere.
+Nothing else asks the computer: a test can stop this clock (`set_clock`), but not `datetime.now()`.
 """
 
 from datetime import date, datetime

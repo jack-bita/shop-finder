@@ -1,4 +1,6 @@
-"""The database's extensions. pytest builds an empty database for every run, so this tests the migration itself."""
+"""The database's extensions. pytest builds an empty database for every run, so `pg_trgm` and `fuzzystrmatch` can
+only come from our migration. `postgis` would be there without it: Django adds that one before it migrates.
+"""
 
 import pytest
 from django.db import connection

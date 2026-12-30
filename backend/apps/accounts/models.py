@@ -11,7 +11,7 @@ from apps.core.models import BaseModel
 
 
 class AccountManager(BaseUserManager["Account"]):
-    """The way in and the way to look up: both turn an email into small letters first."""
+    """Makes accounts, and finds one at login. Both turn the email into small letters; a plain `.get()` doesn't."""
 
     @classmethod
     def normalize_email(cls, email: str | None) -> str:

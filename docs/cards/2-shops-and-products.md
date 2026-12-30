@@ -7,6 +7,7 @@
 `M` · Claude-led · after FND-6 · branch `feat/cat-1-shops`
 **Learn:** a database rule compared with a rule in code; map points.
 **Build:** `area`, `shop`, `shop_hours` and `shop_member` (02), with their constraints: hours that don't overlap, a real public shop has a number, a demo shop has none; `shop.copied_from`; what is missing before a shop can be public; `visible_shops()`; the admin.
+**Watch out:** a rule against overlapping hours needs one more extension, `btree_gist`: make it in this card's own migration. The admin's "saved" message travels in a cookie named `messages`, which other projects on localhost share: keep it in the session (`MESSAGE_STORAGE`).
 **Done when:**
 - [ ] The database itself refuses overlapping hours and a demo shop with a number.
 - [ ] `visible_shops()` never returns a draft, a waiting shop, or a kind its area doesn't show.
